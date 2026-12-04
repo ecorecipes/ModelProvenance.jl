@@ -1,0 +1,45 @@
+name = "ModelProvenance"
+uuid = "652e14c7-b9be-435a-ab9a-9dbf84f10d7a"
+version = "0.1.0"
+authors = ["Simon Frost <sdwfrost@gmail.com>"]
+
+[deps]
+Dates = "ade2ca70-3891-5945-98fb-dc099432e06a"
+Tables = "bd369af6-aec1-5ad0-b16a-f7cc5008161c"
+
+[weakdeps]
+DecisionAnalysis = "6a9d793e-d09c-4461-8cb4-55c12d181024"
+ExpertElicitation = "9c78b49a-bc65-4265-a875-57edaa317240"
+ResilienceCore = "e31f93f6-99b1-4a70-b0c5-c402beffe4e1"
+
+[sources]
+DecisionAnalysis = {rev = "main", url = "https://github.com/ecorecipes/DecisionAnalysis.jl"}
+ExpertElicitation = {rev = "main", url = "https://github.com/ecorecipes/ExpertElicitation.jl"}
+ResilienceCore = {rev = "main", url = "https://github.com/ecorecipes/ResilienceCore.jl"}
+
+[extensions]
+ModelProvenanceDecisionAnalysisExt = "DecisionAnalysis"
+ModelProvenanceExpertElicitationExt = "ExpertElicitation"
+ModelProvenanceResilienceCoreExt = "ResilienceCore"
+
+[compat]
+Aqua = "0.8"
+Dates = "1"
+DecisionAnalysis = "0.1"
+ExpertElicitation = "0.1"
+JET = "0.11, 0.12, 0.13"
+ResilienceCore = "0.1"
+Tables = "1"
+Test = "1"
+julia = "1.13"
+
+[extras]
+Aqua = "4c88cf16-eb10-579e-8560-4a9242c79595"
+DecisionAnalysis = "6a9d793e-d09c-4461-8cb4-55c12d181024"
+ExpertElicitation = "9c78b49a-bc65-4265-a875-57edaa317240"
+JET = "c3a54625-cd67-489e-a8e7-0a5a0ff4e31b"
+ResilienceCore = "e31f93f6-99b1-4a70-b0c5-c402beffe4e1"
+Test = "8dfed614-e22c-5e08-85e1-65c5234f0b40"
+
+[targets]
+test = ["Aqua", "DecisionAnalysis", "ExpertElicitation", "JET", "ResilienceCore", "Test"]

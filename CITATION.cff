@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: >-
+  If you use ModelProvenance.jl in research or software, please cite it using
+  the metadata below.
+title: "ModelProvenance.jl: machine-auditable evidence provenance and knowledge-gap triage for ecological models"
+type: software
+version: 0.1.0
+license: MIT
+repository-code: "https://github.com/ecorecipes/ModelProvenance.jl"
+url: "https://ecorecipes.github.io/ModelProvenance.jl/"
+authors:
+  - family-names: Frost
+    given-names: Simon
+    email: sdwfrost@gmail.com
+abstract: >-
+  A lightweight, MIT-licensed Julia 1.13 package providing an operational
+  eight-class typology of evidence grades and knowledge gaps, duck-typed
+  provenance verification, fail-closed BibTeX and DOI citation auditing,
+  Tables.jl and Markdown reporting, and optional weak-dependency extensions
+  for ResilienceCore.jl, DecisionAnalysis.jl, and ExpertElicitation.jl.
+keywords:
+  - provenance
+  - ecological modelling
+  - knowledge gaps
+  - BibTeX citation audit
+  - value of information
+  - expert elicitation
+  - decision analysis
+  - Julia
