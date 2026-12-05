@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="referrer" content="no-referrer"/><title>Eight-Class Evidence Provenance, Calibrated Expert Elicitation, and Fail-Closed Citation Auditing · ModelProvenance.jl</title><meta name="title" content="Eight-Class Evidence Provenance, Calibrated Expert Elicitation, and Fail-Closed Citation Auditing · ModelProvenance.jl"/><meta property="og:title" content="Eight-Class Evidence Provenance, Calibrated Expert Elicitation, and Fail-Closed Citation Auditing · ModelProvenance.jl"/><meta property="twitter:title" content="Eight-Class Evidence Provenance, Calibrated Expert Elicitation, and Fail-Closed Citation Auditing · ModelProvenance.jl"/><meta name="description" content="Documentation for ModelProvenance.jl."/><meta property="og:description" content="Documentation for ModelProvenance.jl."/><meta property="twitter:description" content="Documentation for ModelProvenance.jl."/><meta property="og:url" content="https://ecorecipes.github.io/ModelProvenance.jl/tutorials/01_eight_class_provenance_audit/"/><meta property="twitter:url" content="https://ecorecipes.github.io/ModelProvenance.jl/tutorials/01_eight_class_provenance_audit/"/><link rel="canonical" href="https://ecorecipes.github.io/ModelProvenance.jl/tutorials/01_eight_class_provenance_audit/"/><script data-outdated-warner src="../../assets/warner.js"></script><link href="https://cdnjs.cloudflare.com/ajax/libs/lato-font/3.0.0/css/lato-font.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/juliamono/0.63.2/juliamono.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/fontawesome.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/solid.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/brands.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.8/katex.min.css" rel="stylesheet" type="text/css"/><script>documenterBaseURL="../.."</script><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.6/require.min.js" data-main="../../assets/documenter.js"></script><script src="../../search_index.js"></script><script src="../../siteinfo.js"></script><script src="../../../versions.js"></script><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/catppuccin-mocha.css" data-theme-name="catppuccin-mocha"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/catppuccin-macchiato.css" data-theme-name="catppuccin-macchiato"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/catppuccin-frappe.css" data-theme-name="catppuccin-frappe"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/catppuccin-latte.css" data-theme-name="catppuccin-latte"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/documenter-dark.css" data-theme-name="documenter-dark" data-theme-primary-dark/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/documenter-light.css" data-theme-name="documenter-light" data-theme-primary/><script src="../../assets/themeswap.js"></script></head><body><div id="documenter"><nav class="docs-sidebar"><div class="docs-package-name"><span class="docs-autofit"><a href="../../">ModelProvenance.jl</a></span></div><button class="docs-search-query input is-rounded is-small is-clickable my-2 mx-auto py-1 px-2" id="documenter-search-query">Search docs (Ctrl + /)</button><ul class="docs-menu"><li><a class="tocitem" href="../../">Home</a></li><li><a class="tocitem" href="../../guide/">User Guide</a></li><li><span class="tocitem">Tutorials</span><ul><li class="is-active"><a class="tocitem" href>Eight-Class Evidence Provenance, Calibrated Expert Elicitation, and Fail-Closed Citation Auditing</a><ul class="internal"><li><a class="tocitem" href="#Motivation:-Why-Flattened-Parameter-Vectors-Mislead-Ecological-Models"><span>Motivation: Why Flattened Parameter Vectors Mislead Ecological Models</span></a></li><li><a class="tocitem" href="#Calibrating-Structured-Expert-Judgements-via-ExpertElicitation.jl"><span>Calibrating Structured Expert Judgements via <code>ExpertElicitation.jl</code></span></a></li><li><a class="tocitem" href="#Building-an-Eight-Class-EvidenceLedger"><span>Building an Eight-Class <code>EvidenceLedger</code></span></a></li><li><a class="tocitem" href="#Evidence-Provenance:-UK-Upland-Peatland-and-Coldwater-Catchment-Restoration-(uk_upland_restoration)"><span>Evidence Provenance: UK Upland Peatland &amp; Coldwater Catchment Restoration (<code>uk_upland_restoration</code>)</span></a></li><li><a class="tocitem" href="#Fail-Closed-BibTeX-and-DOI-Citation-Auditing"><span>Fail-Closed BibTeX and DOI Citation Auditing</span></a></li><li><a class="tocitem" href="#Recording-Provenance-into-a-ResilienceCore.ModelLedger"><span>Recording Provenance into a <code>ResilienceCore.ModelLedger</code></span></a></li><li><a class="tocitem" href="#References"><span>References</span></a></li></ul></li><li><a class="tocitem" href="../02_provenance_to_voi_triage/">From Provenance-Graded Knowledge Gaps to Value-of-Information Research Triage</a></li></ul></li><li><a class="tocitem" href="../../api/">API Reference</a></li></ul><div class="docs-version-selector field has-addons"><div class="control"><span class="docs-label button is-static is-size-7">Version</span></div><div class="docs-selector control is-expanded"><div class="select is-fullwidth is-size-7"><select id="documenter-version-selector"></select></div></div></div></nav><div class="docs-main"><header class="docs-navbar"><a class="docs-sidebar-button docs-navbar-link fa-solid fa-bars is-hidden-desktop" id="documenter-sidebar-button" href="#"></a><nav class="breadcrumb"><ul class="is-hidden-mobile"><li><a class="is-disabled">Tutorials</a></li><li class="is-active"><a href>Eight-Class Evidence Provenance, Calibrated Expert Elicitation, and Fail-Closed Citation Auditing</a></li></ul><ul class="is-hidden-tablet"><li class="is-active"><a href>Eight-Class Evidence Provenance, Calibrated Expert Elicitation, and Fail-Closed Citation Auditing</a></li></ul></nav><div class="docs-right"><a class="docs-navbar-link" href="https://github.com/ecorecipes/ModelProvenance.jl" title="View the repository on GitHub"><span class="docs-icon fa-brands"></span><span class="docs-label is-hidden-touch">GitHub</span></a><a class="docs-navbar-link" href="https://github.com/ecorecipes/ModelProvenance.jl/blob/main/docs/src/tutorials/01_eight_class_provenance_audit.md" title="Edit source on GitHub"><span class="docs-icon fa-solid"></span></a><a class="docs-settings-button docs-navbar-link fa-solid fa-gear" id="documenter-settings-button" href="#" title="Settings"></a><a class="docs-article-toggle-button fa-solid fa-chevron-up" id="documenter-article-toggle-button" href="javascript:;" title="Collapse all docstrings"></a></div></header><article class="content" id="documenter-page"><h1 id="Eight-Class-Evidence-Provenance,-Calibrated-Expert-Elicitation,-and-Fail-Closed-Citation-Auditing"><a class="docs-heading-anchor" href="#Eight-Class-Evidence-Provenance,-Calibrated-Expert-Elicitation,-and-Fail-Closed-Citation-Auditing">Eight-Class Evidence Provenance, Calibrated Expert Elicitation, and Fail-Closed Citation Auditing</a><a id="Eight-Class-Evidence-Provenance,-Calibrated-Expert-Elicitation,-and-Fail-Closed-Citation-Auditing-1"></a><a class="docs-heading-anchor-permalink" href="#Eight-Class-Evidence-Provenance,-Calibrated-Expert-Elicitation,-and-Fail-Closed-Citation-Auditing" title="Permalink"></a></h1><p>Simon Frost</p><ul><li><a href="#motivation-why-flattened-parameter-vectors-mislead-ecological-models">Motivation: Why Flattened Parameter Vectors Mislead Ecological Models</a></li><li><a href="#calibrating-structured-expert-judgements-via-expertelicitationjl">Calibrating Structured Expert Judgements via <code>ExpertElicitation.jl</code></a></li><li><a href="#building-an-eight-class-evidenceledger">Building an Eight-Class <code>EvidenceLedger</code></a></li><li><a href="#evidence-provenance-uk-upland-peatland--coldwater-catchment-restoration-uk_upland_restoration">Evidence Provenance: UK Upland Peatland &amp; Coldwater Catchment Restoration (<code>uk_upland_restoration</code>)</a><ul><li><a href="#parameter-provenance-table">Parameter Provenance Table</a></li><li><a href="#knowledge-gap-register">Knowledge Gap Register</a></li></ul></li><li><a href="#fail-closed-bibtex-and-doi-citation-auditing">Fail-Closed BibTeX and DOI Citation Auditing</a></li><li><a href="#recording-provenance-into-a-resiliencecoremodelledger">Recording Provenance into a <code>ResilienceCore.ModelLedger</code></a></li></ul><h2 id="Motivation:-Why-Flattened-Parameter-Vectors-Mislead-Ecological-Models"><a class="docs-heading-anchor" href="#Motivation:-Why-Flattened-Parameter-Vectors-Mislead-Ecological-Models">Motivation: Why Flattened Parameter Vectors Mislead Ecological Models</a><a id="Motivation:-Why-Flattened-Parameter-Vectors-Mislead-Ecological-Models-1"></a><a class="docs-heading-anchor-permalink" href="#Motivation:-Why-Flattened-Parameter-Vectors-Mislead-Ecological-Models" title="Permalink"></a></h2><p>Quantitative ecological models used in conservation, peatland restoration, and climate adaptation routinely combine heterogeneous evidentiary tiers inside a single simulation (Regan et al. 2002; Walker et al. 2003; Burgman 2005). Direct field measurements on the focal taxon sit alongside global meta-analytic slopes, parameters transferred from laboratory or congeneric proxy species, calibrated expert judgements, genuinely unmeasured quantities, structural process omissions, noisy monitoring proxies, and contested statutory governance constraints. When those tiers are flattened into an undifferentiated vector of numbers or prior intervals, a laboratory proxy or unmeasured scoping assumption becomes indistinguishable in code from a multi-decade focal dataset.</p><p><code>ModelProvenance.jl</code> prevents that flattening by encoding an operational <strong>eight-class typology</strong>:</p><ol><li><strong>Five parametric evidence grades (<code>VALID_EVIDENCE_GRADES</code>)</strong>:  <code>:empirical</code>, <code>:meta_analysis</code>, <code>:proxy_taxon</code>,  <code>:expert_elicitation</code>, and <code>:knowledge_gap</code>.</li><li><strong>Three non-parametric knowledge-gap classes</strong> (paired with  <code>:parametric</code> in <code>VALID_GAP_CLASSES</code>): <code>:structural</code>,  <code>:observational_proxy</code>, and <code>:governance_value_frame</code>.</li><li><strong>An orthogonal reducibility axis (<code>VALID_UNCERTAINTY_AXES</code>)</strong>:  irreducible <code>:aleatory</code> natural variability (<span>$V$</span>), reducible  <code>:epistemic</code> scientific or governance uncertainty (<span>$U$</span>), and  <code>:mixed</code> composite quantities (Pouillot and Delignette-Muller 2010).</li></ol><p>In this vignette we construct a complete eight-class <code>EvidenceLedger</code> for a coupled UK upland peatland and coldwater catchment restoration study, ingest calibrated <code>:expert_elicitation</code> parameters directly from an <code>ExpertElicitation.jl</code> IDEA workshop (Cooke 1991; Hemming, Burgman, et al. 2018; Hemming, Walshe, et al. 2018), run fail-closed provenance and BibTeX/DOI citation audits, and record the resulting parameterisation trail into a <code>ResilienceCore.ModelLedger</code>. The companion tutorial (<a href="../02_provenance_to_voi_triage/">From Provenance-Graded Knowledge Gaps to Value-of-Information Research Triage</a>) shows how to pair the same ledger with <code>DecisionAnalysis.jl</code> for Value-of-Information research triage.</p><h2 id="Calibrating-Structured-Expert-Judgements-via-ExpertElicitation.jl"><a class="docs-heading-anchor" href="#Calibrating-Structured-Expert-Judgements-via-ExpertElicitation.jl">Calibrating Structured Expert Judgements via <code>ExpertElicitation.jl</code></a><a id="Calibrating-Structured-Expert-Judgements-via-ExpertElicitation.jl-1"></a><a class="docs-heading-anchor-permalink" href="#Calibrating-Structured-Expert-Judgements-via-ExpertElicitation.jl" title="Permalink"></a></h2><p>Before assembling the full evidence ledger, we elicit two focal parameters that lack direct multi-year field measurements—five-year survival of drought-primed <em>Sphagnum</em> restoration plugs (<code>plug_survival</code>) and statutory consent probability for novel restoration interventions (<code>statutory_consent</code>)—using a three-expert, three-seed IDEA workshop (Hemming, Burgman, et al. 2018; Hemming, Walshe, et al. 2018) scored with Cooke’s Classical Model (Cooke 1991). Loading <code>ExpertElicitation</code> activates <code>ModelProvenanceExpertElicitationExt</code>, enabling <code>parameter_from_idea_scorecard</code> and <code>from_elicitation_card</code>.</p><pre><code class="language-julia hljs">include(&quot;../_common.jl&quot;)
+using ExpertElicitation
+using ModelProvenance
+using Plots
+using ResilienceCore
+using Tables
+
+questions = [
+    ElicitationQuestion(
+        :seed_bog_wt, &quot;Mean water-table rise after ditch blocking in UK blanket bogs&quot;;
+        units = &quot;cm&quot;, lower = 0.0, upper = 40.0, is_seed = true, realization = 14.0
+    ),
+    ElicitationQuestion(
+        :seed_charr_ctmax, &quot;Upper lethal thermal limit for juvenile Windermere Arctic charr&quot;;
+        units = &quot;degC&quot;, lower = 18.0, upper = 28.0, is_seed = true, realization = 22.4
+    ),
+    ElicitationQuestion(
+        :seed_cover_yr3, &quot;Third-year Sphagnum cover after conventional plug planting&quot;;
+        units = &quot;fraction&quot;, lower = 0.0, upper = 1.0, is_seed = true, realization = 0.42
+    ),
+    ElicitationQuestion(
+        :plug_survival, &quot;Five-year survival of drought-primed Sphagnum plugs on upland peat&quot;;
+        units = &quot;fraction&quot;, lower = 0.0, upper = 1.0, is_seed = false
+    ),
+    ElicitationQuestion(
+        :statutory_consent, &quot;Probability of timely statutory consent for novel germplasm release&quot;;
+        units = &quot;probability&quot;, lower = 0.0, upper = 1.0, is_seed = false
+    ),
+]
+
+ws = ElicitationWorkshop(&quot;UK Upland Restoration IDEA Panel&quot;, questions; protocol = :IDEA)
+
+# E1 and E2 are well-calibrated; E3 is narrowly overconfident on the seed items.
+panel_responses = [
+    IDEAEstimate(10.0, 19.0, 14.5, 0.80; expert = :E1, variable = :seed_bog_wt),
+    IDEAEstimate(8.0, 21.0, 13.0, 0.80; expert = :E2, variable = :seed_bog_wt),
+    IDEAEstimate(22.0, 28.0, 25.0, 0.90; expert = :E3, variable = :seed_bog_wt),
+    IDEAEstimate(21.4, 23.4, 22.3, 0.80; expert = :E1, variable = :seed_charr_ctmax),
+    IDEAEstimate(20.8, 24.0, 22.6, 0.80; expert = :E2, variable = :seed_charr_ctmax),
+    IDEAEstimate(24.5, 26.0, 25.2, 0.90; expert = :E3, variable = :seed_charr_ctmax),
+    IDEAEstimate(0.32, 0.54, 0.43, 0.80; expert = :E1, variable = :seed_cover_yr3),
+    IDEAEstimate(0.28, 0.58, 0.40, 0.80; expert = :E2, variable = :seed_cover_yr3),
+    IDEAEstimate(0.65, 0.78, 0.72, 0.90; expert = :E3, variable = :seed_cover_yr3),
+    IDEAEstimate(0.46, 0.72, 0.59, 0.80; expert = :E1, variable = :plug_survival),
+    IDEAEstimate(0.40, 0.70, 0.55, 0.80; expert = :E2, variable = :plug_survival),
+    IDEAEstimate(0.78, 0.90, 0.84, 0.90; expert = :E3, variable = :plug_survival),
+    IDEAEstimate(0.35, 0.72, 0.54, 0.80; expert = :E1, variable = :statutory_consent),
+    IDEAEstimate(0.30, 0.68, 0.49, 0.80; expert = :E2, variable = :statutory_consent),
+    IDEAEstimate(0.75, 0.92, 0.85, 0.90; expert = :E3, variable = :statutory_consent),
+]
+for resp in panel_responses
+    record_response!(ws, resp)
+end
+
+scorecard = score_idea_panel(ws; distribution_family = :pert)
+card = ElicitationProtocolCard(;
+    protocol = :IDEA,
+    study_name = :UplandRestorationIDEA2026,
+    target_variables = [:plug_survival, :statutory_consent],
+    experts = [:E1, :E2, :E3],
+    facilitator = &quot;S. Frost&quot;,
+    n_rounds = 2,
+    n_seed_questions = 3,
+    aggregation_method = :cooke_performance,
+    notes = &quot;Cooke performance-weighted IDEA workshop for upland restoration priors.&quot;
+)
+
+elicited_params = from_elicitation_card(
+    card,
+    scorecard;
+    weighting = :performance,
+    units = Dict(:plug_survival =&gt; &quot;fraction&quot;, :statutory_consent =&gt; &quot;probability&quot;),
+    citation_keys = [&quot;Hemming2018MEE&quot;, &quot;Hemming2018PLOS&quot;, &quot;Cooke1991&quot;],
+    source_system = &quot;UK upland restoration IDEA panel&quot;
+)
+
+md_table(
+    [&quot;Expert&quot;, &quot;Seed coverage&quot;, &quot;Cooke calibration&quot;, &quot;Cooke info&quot;, &quot;Perf. weight&quot;, &quot;Equal weight&quot;],
+    [
+        [
+            es.expert,
+            es.empirical_coverage,
+            es.cooke_calibration,
+            es.cooke_information,
+            es.performance_weight,
+            es.equal_weight,
+        ] for es in scorecard.expert_scores
+    ]
+)</code></pre><table><tr><th style="text-align: left">Expert</th><th style="text-align: right">Seed coverage</th><th style="text-align: right">Cooke calibration</th><th style="text-align: right">Cooke info</th><th style="text-align: right">Perf. weight</th><th style="text-align: right">Equal weight</th></tr><tr><td style="text-align: left"><code>:E1</code></td><td style="text-align: right">1.0</td><td style="text-align: right">0.642</td><td style="text-align: right">0.436</td><td style="text-align: right">0.653</td><td style="text-align: right">0.333</td></tr><tr><td style="text-align: left"><code>:E2</code></td><td style="text-align: right">1.0</td><td style="text-align: right">0.642</td><td style="text-align: right">0.232</td><td style="text-align: right">0.347</td><td style="text-align: right">0.333</td></tr><tr><td style="text-align: left"><code>:E3</code></td><td style="text-align: right">0.0</td><td style="text-align: right">0.003</td><td style="text-align: right">0.885</td><td style="text-align: right">0.0</td><td style="text-align: right">0.333</td></tr></table><p>Cooke performance weighting immediately down-weights the overconfident expert <code>:E3</code> (zero seed coverage) and converts both target questions into validated <code>:expert_elicitation</code> <code>LiteratureParameter</code> records carrying exact workshop diagnostics inside <code>notes</code>.</p><h2 id="Building-an-Eight-Class-EvidenceLedger"><a class="docs-heading-anchor" href="#Building-an-Eight-Class-EvidenceLedger">Building an Eight-Class <code>EvidenceLedger</code></a><a id="Building-an-Eight-Class-EvidenceLedger-1"></a><a class="docs-heading-anchor-permalink" href="#Building-an-Eight-Class-EvidenceLedger" title="Permalink"></a></h2><p>We now assemble an eight-parameter, four-gap <code>EvidenceLedger</code> combining:</p><ul><li><strong>Primary empirical measurements (<code>:empirical</code>)</strong>: juvenile Arctic charr lethal thermal limits (Baroudy and Elliott 1994) and inter-annual summer heatwave frequency (explicitly tagged <code>uncertainty_axis = :aleatory</code> so downstream triage recognises it as irreducible climate variability rather than a parametric research target).</li><li><strong>Meta-analytic synthesis (<code>:meta_analysis</code>)</strong>: global managed peatland water-table GHG emissions slope (Evans et al. 2021), tagged <code>:mixed</code> because site-level random effects combine epistemic site bias with weather variability.</li><li><strong>Proxy-taxon transfer (<code>:proxy_taxon</code>)</strong>: salmonid thermal-tolerance heritability transferred from <em>Salmo salar</em> families (Anttila et al. 2013), carrying an explicit <code>transfer_bias_note</code>.</li><li><strong>Structured expert elicitation (<code>:expert_elicitation</code>)</strong>: the two calibrated IDEA parameters emitted above (<code>plug_survival</code> and <code>statutory_consent</code>).</li><li><strong>True parametric knowledge gaps (<code>:knowledge_gap</code>)</strong>: within-species <em>Sphagnum</em> drought heritability (Turetsky et al. 2025) and multi-year field durability of primed restoration plugs (paired with formal <code>KnowledgeGap</code> entries).</li><li><strong>All four gap classes (<code>VALID_GAP_CLASSES</code>)</strong>: <code>:parametric</code>, <code>:structural</code>, <code>:observational_proxy</code>, and <code>:governance_value_frame</code> (Stirling 2008, 2010).</li></ul><pre><code class="language-julia hljs">params = LiteratureParameter[
+    LiteratureParameter(
+        :charr_ctmax,
+        &quot;Juvenile Arctic charr upper lethal temperature&quot;,
+        22.4, 21.5, 23.2, &quot;degC&quot;,
+        :empirical, [&quot;Baroudy1994a&quot;], &quot;Lake Windermere Salvelinus alpinus&quot;,
+        &quot;Direct thermal acclimation experiments on focal taxon.&quot;;
+        uncertainty_axis = :epistemic
+    ),
+    LiteratureParameter(
+        :summer_heatwave_freq,
+        &quot;Annual upland drought-heatwave anomaly probability&quot;,
+        0.22, 0.10, 0.40, &quot;yr^-1&quot;,
+        :empirical, [&quot;Evans2021&quot;], &quot;UK upland climatology&quot;,
+        &quot;Inter-annual meteorological stochasticity (irreducible pre-decision variability).&quot;;
+        uncertainty_axis = :aleatory
+    ),
+    LiteratureParameter(
+        :peat_ghg_slope,
+        &quot;Managed peatland GHG response per 10 cm water-table rise&quot;,
+        2.80, 1.90, 3.70, &quot;tCO2e ha^-1 yr^-1&quot;,
+        :meta_analysis, [&quot;Evans2021&quot;], &quot;Global managed peatland synthesis&quot;,
+        &quot;Cross-site regression across drained and rewetted organic soils.&quot;;
+        uncertainty_axis = :mixed,
+        transfer_bias_note = &quot;Site-level predictive interval exceeds grand-mean confidence interval.&quot;
+    ),
+    LiteratureParameter(
+        :salmonid_thermal_h2,
+        &quot;Thermal-hypoxia tolerance heritability (congeneric proxy)&quot;,
+        0.34, 0.16, 0.52, &quot;dimensionless&quot;,
+        :proxy_taxon, [&quot;Anttila2013&quot;], &quot;Atlantic salmon (Salmo salar) families&quot;,
+        &quot;Transferred from congeneric family-level thermal-hypoxia trials.&quot;;
+        uncertainty_axis = :epistemic,
+        transfer_bias_note = &quot;Hatchery Salmo salar heritability may overstate wild Salvelinus alpinus additive variance.&quot;
+    ),
+    elicited_params[1],
+    elicited_params[2],
+    LiteratureParameter(
+        :sphagnum_drought_h2,
+        &quot;Within-species narrow-sense drought heritability in UK Sphagnum&quot;,
+        0.25, 0.02, 0.55, &quot;dimensionless&quot;,
+        :knowledge_gap, [&quot;Turetsky2025&quot;], &quot;UK upland Sphagnum populations&quot;,
+        &quot;Unmeasured in focal UK bog populations; scoping prior bounded by clonal/sexual balance.&quot;;
+        uncertainty_axis = :epistemic
+    ),
+    LiteratureParameter(
+        :priming_field_durability,
+        &quot;Multi-year retention of drought-priming effect in field peat&quot;,
+        0.45, 0.10, 0.85, &quot;fraction&quot;,
+        :knowledge_gap, String[], &quot;UK upland peatland deployment sites&quot;,
+        &quot;No multi-season field validation of greenhouse priming persistence.&quot;;
+        uncertainty_axis = :epistemic
+    ),
+]
+
+gaps = KnowledgeGap[
+    KnowledgeGap(
+        :gap_sphagnum_h2, :sphagnum_drought_h2,
+        &quot;Within-species narrow-sense drought heritability across UK Sphagnum populations is unmeasured.&quot;,
+        &quot;Governs whether selective breeding outperforms standard local plug propagation.&quot;,
+        &quot;Bounded scoping prior + EVPPI / EVSI phenotyping evaluation.&quot;,
+        &quot;Multi-site UK Sphagnum common-garden drought phenotyping trial.&quot;,
+        :high;
+        gap_class = :parametric,
+        uncertainty_axis = :epistemic,
+        estimated_study_cost = 0.065
+    ),
+    KnowledgeGap(
+        :gap_priming_durability, :priming_field_durability,
+        &quot;Field durability of pre-deployment drought priming beyond one season is unknown.&quot;,
+        &quot;Determines whether nursery priming cost yields sustained survival gains.&quot;,
+        &quot;Sensitivity sweep over field decay rate.&quot;,
+        &quot;Three-year split-plot upland translocation trial.&quot;,
+        :high;
+        gap_class = :parametric,
+        uncertainty_axis = :epistemic,
+        estimated_study_cost = 0.090
+    ),
+    KnowledgeGap(
+        :gap_hydro_feedback, :structural,
+        &quot;Hydrological hysteresis between peat subsidence and water-table recovery is structurally unresolved.&quot;,
+        &quot;Could trap degraded bogs in a dry-shrub attractor despite ditch blocking.&quot;,
+        &quot;Competing two-model dynamical ensemble (reversible vs hysteretic peat hydrology).&quot;,
+        &quot;Paired piezometer and subsidence-rod BACI hydrological monitoring.&quot;,
+        :high;
+        gap_class = :structural,
+        uncertainty_axis = :epistemic,
+        estimated_study_cost = 0.045
+    ),
+    KnowledgeGap(
+        :gap_remote_proxy, :observational_proxy,
+        &quot;Optical satellite greenness is a noisy proxy for true Sphagnum hummock recovery.&quot;,
+        &quot;May misclassify vascular-plant expansion as successful bryophyte restoration.&quot;,
+        &quot;Observation likelihood kernel audited via Blackwell deficiency.&quot;,
+        &quot;Stratified ground quadrat calibration paired with multispectral drone flights.&quot;,
+        :medium;
+        gap_class = :observational_proxy,
+        uncertainty_axis = :mixed,
+        estimated_study_cost = 0.030
+    ),
+    KnowledgeGap(
+        :gap_statutory_frame, :statutory_consent,
+        &quot;Statutory acceptability and plural stakeholder value frames for novel germplasm remain uncertain.&quot;,
+        &quot;Can veto deployment regardless of biological performance.&quot;,
+        &quot;Explicit governance state and cross-frame EVPI comparison.&quot;,
+        &quot;Structured statutory and landowner consultation workshop.&quot;,
+        :high;
+        gap_class = :governance_value_frame,
+        uncertainty_axis = :epistemic,
+        estimated_study_cost = 0.025
+    ),
+]
+
+ledger = EvidenceLedger(
+    :uk_upland_restoration,
+    &quot;UK Upland Peatland &amp; Coldwater Catchment Restoration&quot;,
+    &quot;Blanket bog peatlands and coldwater headwater catchments (UK)&quot;,
+    params,
+    gaps,
+    [&quot;Regan2002&quot;, &quot;Walker2003&quot;, &quot;Burgman2005&quot;, &quot;Pouillot2010&quot;, &quot;Stirling2008&quot;, &quot;Stirling2010&quot;],
+    &quot;Reference eight-class provenance ledger spanning all five evidence grades and four gap classes.&quot;
+)
+
+prov = verify_provenance(ledger)
+summ = provenance_summary(ledger)
+md_table(
+    [&quot;Provenance diagnostic&quot;, &quot;Value&quot;],
+    [
+        [&quot;Ledger identifier&quot;, prov.id],
+        [&quot;Documented parameters&quot;, summ.n_parameters],
+        [&quot;Non-empirical / non-meta share&quot;, &quot;$(round(100 * summ.non_empirical_share; digits = 1))%&quot;],
+        [&quot;Knowledge-gap parameter share&quot;, &quot;$(round(100 * summ.knowledge_gap_share; digits = 1))%&quot;],
+        [&quot;Formal KnowledgeGap records&quot;, summ.n_gaps],
+        [&quot;Costed gaps / total est. cost&quot;, &quot;$(summ.n_costed_gaps) / $(round(summ.total_estimated_study_cost; digits = 3))&quot;],
+    ]
+)</code></pre><table><tr><th style="text-align: left">Provenance diagnostic</th><th style="text-align: right">Value</th></tr><tr><td style="text-align: left">Ledger identifier</td><td style="text-align: right"><code>:uk_upland_restoration</code></td></tr><tr><td style="text-align: left">Documented parameters</td><td style="text-align: right">8</td></tr><tr><td style="text-align: left">Non-empirical / non-meta share</td><td style="text-align: right">62.5%</td></tr><tr><td style="text-align: left">Knowledge-gap parameter share</td><td style="text-align: right">25.0%</td></tr><tr><td style="text-align: left">Formal KnowledgeGap records</td><td style="text-align: right">5</td></tr><tr><td style="text-align: left">Costed gaps / total est. cost</td><td style="text-align: right">5 / 0.255</td></tr></table><p>Because <code>EvidenceLedger</code>, <code>parameters_table(ledger)</code>, and <code>gaps_table(ledger)</code> implement both <code>Tables.rowaccess</code> and <code>Tables.columnaccess</code>, downstream plotting and data pipelines can consume them directly. <code>render_provenance_markdown(ledger)</code> produces a ready-to-publish Markdown ledger:</p><pre><code class="language-julia hljs">println(render_provenance_markdown(ledger; pandoc_citations = true))</code></pre><h2 id="Evidence-Provenance:-UK-Upland-Peatland-and-Coldwater-Catchment-Restoration-(uk_upland_restoration)"><a class="docs-heading-anchor" href="#Evidence-Provenance:-UK-Upland-Peatland-and-Coldwater-Catchment-Restoration-(uk_upland_restoration)">Evidence Provenance: UK Upland Peatland &amp; Coldwater Catchment Restoration (<code>uk_upland_restoration</code>)</a><a id="Evidence-Provenance:-UK-Upland-Peatland-and-Coldwater-Catchment-Restoration-(uk_upland_restoration)-1"></a><a class="docs-heading-anchor-permalink" href="#Evidence-Provenance:-UK-Upland-Peatland-and-Coldwater-Catchment-Restoration-(uk_upland_restoration)" title="Permalink"></a></h2><ul><li><strong>System:</strong> Blanket bog peatlands and coldwater headwater catchments (UK)</li><li><strong>Parameters:</strong> 8 (<code>:empirical</code> = 2, <code>:meta_analysis</code> = 1, <code>:proxy_taxon</code> = 1, <code>:expert_elicitation</code> = 2, <code>:knowledge_gap</code> = 2; non-empirical/non-meta share = 62.5%)</li><li><strong>Knowledge gaps:</strong> 5 (<code>:parametric</code> = 2, <code>:structural</code> = 1, <code>:observational_proxy</code> = 1, <code>:governance_value_frame</code> = 1)</li><li><strong>Uncertainty axes (parameters + gaps):</strong> <code>:epistemic</code> = 10, <code>:aleatory</code> = 1, <code>:mixed</code> = 2</li><li><strong>Notes:</strong> Reference eight-class provenance ledger spanning all five evidence grades and four gap classes.</li></ul><h3 id="Parameter-Provenance-Table"><a class="docs-heading-anchor" href="#Parameter-Provenance-Table">Parameter Provenance Table</a><a id="Parameter-Provenance-Table-1"></a><a class="docs-heading-anchor-permalink" href="#Parameter-Provenance-Table" title="Permalink"></a></h3><table><tr><th style="text-align: right">Parameter</th><th style="text-align: right">Baseline [Range]</th><th style="text-align: right">Units</th><th style="text-align: right">Evidence grade</th><th style="text-align: right">Axis</th><th style="text-align: right">Source system / notes</th><th style="text-align: right">Citations</th></tr><tr><td style="text-align: right"><strong>Juvenile Arctic charr upper lethal temperature</strong> (<code>charr_ctmax</code>)</td><td style="text-align: right">22.4 [21.5, 23.2]</td><td style="text-align: right">degC</td><td style="text-align: right"><code>:empirical</code></td><td style="text-align: right"><code>:epistemic</code></td><td style="text-align: right">Lake Windermere Salvelinus alpinus — Direct thermal acclimation experiments on focal taxon.</td><td style="text-align: right">(Baroudy and Elliott 1994)</td></tr><tr><td style="text-align: right"><strong>Annual upland drought-heatwave anomaly probability</strong> (<code>summer_heatwave_freq</code>)</td><td style="text-align: right">0.22 [0.1, 0.4]</td><td style="text-align: right">yr^-1</td><td style="text-align: right"><code>:empirical</code></td><td style="text-align: right"><code>:aleatory</code></td><td style="text-align: right">UK upland climatology — Inter-annual meteorological stochasticity (irreducible pre-decision variability).</td><td style="text-align: right">(Evans et al. 2021)</td></tr><tr><td style="text-align: right"><strong>Managed peatland GHG response per 10 cm water-table rise</strong> (<code>peat_ghg_slope</code>)</td><td style="text-align: right">2.8 [1.9, 3.7]</td><td style="text-align: right">tCO2e ha^-1 yr^-1</td><td style="text-align: right"><code>:meta_analysis</code></td><td style="text-align: right"><code>:mixed</code></td><td style="text-align: right">Global managed peatland synthesis — Cross-site regression across drained and rewetted organic soils. <em>(transfer bias: Site-level predictive interval exceeds grand-mean confidence interval.)</em></td><td style="text-align: right">(Evans et al. 2021)</td></tr><tr><td style="text-align: right"><strong>Thermal-hypoxia tolerance heritability (congeneric proxy)</strong> (<code>salmonid_thermal_h2</code>)</td><td style="text-align: right">0.34 [0.16, 0.52]</td><td style="text-align: right">dimensionless</td><td style="text-align: right"><code>:proxy_taxon</code></td><td style="text-align: right"><code>:epistemic</code></td><td style="text-align: right">Atlantic salmon (Salmo salar) families — Transferred from congeneric family-level thermal-hypoxia trials. <em>(transfer bias: Hatchery Salmo salar heritability may overstate wild Salvelinus alpinus additive variance.)</em></td><td style="text-align: right">(Anttila et al. 2013)</td></tr><tr><td style="text-align: right"><strong>Five-year survival of drought-primed Sphagnum plugs on upland peat</strong> (<code>plug_survival</code>)</td><td style="text-align: right">0.5774 [0.4235, 0.7187]</td><td style="text-align: right">fraction</td><td style="text-align: right"><code>:expert_elicitation</code></td><td style="text-align: right"><code>:epistemic</code></td><td style="text-align: right">UK upland restoration IDEA panel — IDEA scorecard “UK Upland Restoration IDEA Panel” (round=latest, 3 experts, 3 seeds, weighting=:performance, 80% CI, family=:pert, Cooke DM cal=0.6417); Structured elicitation (protocol=:IDEA, study=:UplandRestorationIDEA2026, 3 experts, 2 round(s), 3 seed(s), aggregation=:cooke_performance, facilitator=S. Frost); Cooke performance-weighted IDEA workshop for upland restoration priors.</td><td style="text-align: right">(Hemming, Burgman, et al. 2018; Hemming, Walshe, et al. 2018; Cooke 1991)</td></tr><tr><td style="text-align: right"><strong>Probability of timely statutory consent for novel germplasm release</strong> (<code>statutory_consent</code>)</td><td style="text-align: right">0.5226 [0.3223, 0.717]</td><td style="text-align: right">probability</td><td style="text-align: right"><code>:expert_elicitation</code></td><td style="text-align: right"><code>:epistemic</code></td><td style="text-align: right">UK upland restoration IDEA panel — IDEA scorecard “UK Upland Restoration IDEA Panel” (round=latest, 3 experts, 3 seeds, weighting=:performance, 80% CI, family=:pert, Cooke DM cal=0.6417); Structured elicitation (protocol=:IDEA, study=:UplandRestorationIDEA2026, 3 experts, 2 round(s), 3 seed(s), aggregation=:cooke_performance, facilitator=S. Frost); Cooke performance-weighted IDEA workshop for upland restoration priors.</td><td style="text-align: right">(Hemming, Burgman, et al. 2018; Hemming, Walshe, et al. 2018; Cooke 1991)</td></tr><tr><td style="text-align: right"><strong>Within-species narrow-sense drought heritability in UK Sphagnum</strong> (<code>sphagnum_drought_h2</code>)</td><td style="text-align: right">0.25 [0.02, 0.55]</td><td style="text-align: right">dimensionless</td><td style="text-align: right"><code>:knowledge_gap</code></td><td style="text-align: right"><code>:epistemic</code></td><td style="text-align: right">UK upland Sphagnum populations — Unmeasured in focal UK bog populations; scoping prior bounded by clonal/sexual balance.</td><td style="text-align: right">(Turetsky et al. 2025)</td></tr><tr><td style="text-align: right"><strong>Multi-year retention of drought-priming effect in field peat</strong> (<code>priming_field_durability</code>)</td><td style="text-align: right">0.45 [0.1, 0.85]</td><td style="text-align: right">fraction</td><td style="text-align: right"><code>:knowledge_gap</code></td><td style="text-align: right"><code>:epistemic</code></td><td style="text-align: right">UK upland peatland deployment sites — No multi-season field validation of greenhouse priming persistence.</td><td style="text-align: right"><em>(none — unmeasured gap)</em></td></tr></table><h3 id="Knowledge-Gap-Register"><a class="docs-heading-anchor" href="#Knowledge-Gap-Register">Knowledge Gap Register</a><a id="Knowledge-Gap-Register-1"></a><a class="docs-heading-anchor-permalink" href="#Knowledge-Gap-Register" title="Permalink"></a></h3><table><tr><th style="text-align: right">Gap ID</th><th style="text-align: right">Target</th><th style="text-align: right">Class</th><th style="text-align: right">Axis</th><th style="text-align: right">Priority</th><th style="text-align: right">Est. cost</th><th style="text-align: right">What is unknown</th><th style="text-align: right">Decision impact</th><th style="text-align: right">Model treatment</th><th style="text-align: right">Closure study</th></tr><tr><td style="text-align: right"><code>gap_sphagnum_h2</code></td><td style="text-align: right"><code>sphagnum_drought_h2</code></td><td style="text-align: right"><code>:parametric</code></td><td style="text-align: right"><code>:epistemic</code></td><td style="text-align: right"><code>:high</code></td><td style="text-align: right">0.065</td><td style="text-align: right">Within-species narrow-sense drought heritability across UK Sphagnum populations is unmeasured.</td><td style="text-align: right">Governs whether selective breeding outperforms standard local plug propagation.</td><td style="text-align: right">Bounded scoping prior + EVPPI / EVSI phenotyping evaluation.</td><td style="text-align: right">Multi-site UK Sphagnum common-garden drought phenotyping trial.</td></tr><tr><td style="text-align: right"><code>gap_priming_durability</code></td><td style="text-align: right"><code>priming_field_durability</code></td><td style="text-align: right"><code>:parametric</code></td><td style="text-align: right"><code>:epistemic</code></td><td style="text-align: right"><code>:high</code></td><td style="text-align: right">0.09</td><td style="text-align: right">Field durability of pre-deployment drought priming beyond one season is unknown.</td><td style="text-align: right">Determines whether nursery priming cost yields sustained survival gains.</td><td style="text-align: right">Sensitivity sweep over field decay rate.</td><td style="text-align: right">Three-year split-plot upland translocation trial.</td></tr><tr><td style="text-align: right"><code>gap_hydro_feedback</code></td><td style="text-align: right"><code>structural</code></td><td style="text-align: right"><code>:structural</code></td><td style="text-align: right"><code>:epistemic</code></td><td style="text-align: right"><code>:high</code></td><td style="text-align: right">0.045</td><td style="text-align: right">Hydrological hysteresis between peat subsidence and water-table recovery is structurally unresolved.</td><td style="text-align: right">Could trap degraded bogs in a dry-shrub attractor despite ditch blocking.</td><td style="text-align: right">Competing two-model dynamical ensemble (reversible vs hysteretic peat hydrology).</td><td style="text-align: right">Paired piezometer and subsidence-rod BACI hydrological monitoring.</td></tr><tr><td style="text-align: right"><code>gap_remote_proxy</code></td><td style="text-align: right"><code>observational_proxy</code></td><td style="text-align: right"><code>:observational_proxy</code></td><td style="text-align: right"><code>:mixed</code></td><td style="text-align: right"><code>:medium</code></td><td style="text-align: right">0.03</td><td style="text-align: right">Optical satellite greenness is a noisy proxy for true Sphagnum hummock recovery.</td><td style="text-align: right">May misclassify vascular-plant expansion as successful bryophyte restoration.</td><td style="text-align: right">Observation likelihood kernel audited via Blackwell deficiency.</td><td style="text-align: right">Stratified ground quadrat calibration paired with multispectral drone flights.</td></tr><tr><td style="text-align: right"><code>gap_statutory_frame</code></td><td style="text-align: right"><code>statutory_consent</code></td><td style="text-align: right"><code>:governance_value_frame</code></td><td style="text-align: right"><code>:epistemic</code></td><td style="text-align: right"><code>:high</code></td><td style="text-align: right">0.025</td><td style="text-align: right">Statutory acceptability and plural stakeholder value frames for novel germplasm remain uncertain.</td><td style="text-align: right">Can veto deployment regardless of biological performance.</td><td style="text-align: right">Explicit governance state and cross-frame EVPI comparison.</td><td style="text-align: right">Structured statutory and landowner consultation workshop.</td></tr></table><pre><code class="language-julia hljs"># Visualise the eight-class provenance composition and uncertainty-axis breakdown.
+gc = grade_counts(ledger)
+gcc = gap_class_counts(ledger)
+uac_p = uncertainty_axis_counts(ledger; scope = :parameters)
+uac_g = uncertainty_axis_counts(ledger; scope = :gaps)
+
+grade_labels = [&quot;Empirical&quot;, &quot;Meta-\nanalysis&quot;, &quot;Proxy\ntaxon&quot;, &quot;Expert\nelicit.&quot;, &quot;Knowl.\ngap&quot;]
+grade_vals = [gc[g] for g in VALID_EVIDENCE_GRADES]
+grade_cols = [:navy, :steelblue, :darkorange, :purple4, :firebrick]
+
+p1 = bar(
+    1:5, grade_vals;
+    xticks = (1:5, grade_labels),
+    xtickfontsize = 7,
+    yticks = 0:1:3,
+    ylabel = &quot;Parameter count&quot;,
+    title = &quot;(A) Parametric Evidence Grades (n = $(length(ledger.parameters)))&quot;,
+    color = grade_cols,
+    linecolor = :black,
+    lw = 0.6,
+    legend = false,
+    ylims = (0, 3.0)
+)
+for (i, v) in enumerate(grade_vals)
+    annotate!(p1, i, v + 0.16, text(string(v), 8, :center))
+end
+
+gap_labels = [&quot;Param.&quot;, &quot;Struct.&quot;, &quot;Obs.\nproxy&quot;, &quot;Gov. /\nframe&quot;]
+gap_vals = [gcc[c] for c in VALID_GAP_CLASSES]
+gap_cols = [:firebrick, :teal, :goldenrod, :slateblue]
+
+p2 = bar(
+    1:4, gap_vals;
+    xticks = (1:4, gap_labels),
+    xtickfontsize = 7,
+    yticks = 0:1:3,
+    ylabel = &quot;Knowledge-gap count&quot;,
+    title = &quot;(B) Knowledge-Gap Classes (n = $(length(ledger.knowledge_gaps)))&quot;,
+    color = gap_cols,
+    linecolor = :black,
+    lw = 0.6,
+    legend = false,
+    ylims = (0, 3.0)
+)
+for (i, v) in enumerate(gap_vals)
+    annotate!(p2, i, v + 0.16, text(string(v), 8, :center))
+end
+
+axis_labels = [&quot;Epistemic (U)&quot;, &quot;Aleatory (V)&quot;, &quot;Mixed (V+U)&quot;]
+ax_p = [uac_p[:epistemic], uac_p[:aleatory], uac_p[:mixed]]
+ax_g = [uac_g[:epistemic], uac_g[:aleatory], uac_g[:mixed]]
+p3 = bar(
+    (1:3) .- 0.18, ax_p;
+    bar_width = 0.34, color = :steelblue, linecolor = :black, lw = 0.6,
+    label = &quot;Parameters&quot;,
+    xticks = (1:3, axis_labels),
+    xtickfontsize = 7,
+    yticks = 0:2:8,
+    ylabel = &quot;Record count&quot;,
+    title = &quot;(C) Reducibility Axis (V vs. U)&quot;,
+    ylims = (0, 7.6),
+    legend = :topright
+)
+bar!(
+    p3, (1:3) .+ 0.18, ax_g;
+    bar_width = 0.34, color = :darkorange, linecolor = :black, lw = 0.6,
+    label = &quot;Knowledge gaps&quot;
+)
+
+fig = plot(p1, p2, p3; layout = (1, 3), size = (1100, 350), margin = 6Plots.mm)
+png_figure(fig)</code></pre><p><img src="../01_eight_class_provenance_audit_files/figure-commonmark/cell-5-output-1.png" alt/></p><h2 id="Fail-Closed-BibTeX-and-DOI-Citation-Auditing"><a class="docs-heading-anchor" href="#Fail-Closed-BibTeX-and-DOI-Citation-Auditing">Fail-Closed BibTeX and DOI Citation Auditing</a><a id="Fail-Closed-BibTeX-and-DOI-Citation-Auditing-1"></a><a class="docs-heading-anchor-permalink" href="#Fail-Closed-BibTeX-and-DOI-Citation-Auditing" title="Permalink"></a></h2><p>Every non-gap parameter and key citation in <code>ledger</code> can be audited automatically against <code>vignettes/references.bib</code> using <code>audit_citations</code>. First we confirm that every key cited by <code>ledger</code> exists in <code>vignettes/references.bib</code> with syntactically valid DOIs (<code>check_unused = false</code> because the shared bibliography also serves Vignette 02). Second, we demonstrate how <code>audit_citations</code> fails closed when a bibliography contains a missing key, a duplicate key, a LaTeX-escaped <code>\%</code> DOI, or a URL-prefixed DOI.</p><pre><code class="language-julia hljs">bib_path = joinpath(@__DIR__, &quot;..&quot;, &quot;references.bib&quot;)
+clean_report = audit_citations(ledger, bib_path; check_unused = false, strict = true)
+println(&quot;Clean bibliography audit: &quot;, clean_report)
+
+corrupted_bib = &quot;&quot;&quot;
+@article{Baroudy1994a,
+  author = {Baroudy, E. and Elliott, J. M.},
+  year   = {1994},
+  doi    = {10.1111/j.1095-8649.1994.tb01071.x}
+}
+@article{Baroudy1994a,
+  author = {Baroudy, E. and Elliott, J. M.},
+  year   = {1994},
+  doi    = {https://doi.org/10.1111/j.1095-8649.1994.tb01071.x}
+}
+@article{Regan2002,
+  author = {Regan, Helen M. and Colyvan, Mark and Burgman, Mark A.},
+  year   = {2002},
+  doi    = {10.1890/1051-0761(2002)012\\%5B0618:ATATOU\\%5D2.0.CO;2}
+}
+@article{UnusedOrphan2024,
+  author = {Orphan, A.},
+  year   = {2024},
+  doi    = {10.1000/orphan.2024}
+}
+&quot;&quot;&quot;
+
+bad_report = audit_citations(ledger, corrupted_bib; strict = false)
+md_table(
+    [&quot;Audit metric&quot;, &quot;Clean references.bib&quot;, &quot;Corrupted fixture&quot;],
+    [
+        [&quot;Passed&quot;, clean_report.passed, bad_report.passed],
+        [&quot;Missing cited keys&quot;, length(clean_report.missing_keys), length(bad_report.missing_keys)],
+        [&quot;Duplicate BibTeX keys&quot;, length(clean_report.duplicate_keys), length(bad_report.duplicate_keys)],
+        [&quot;Malformed DOIs&quot;, length(clean_report.malformed_dois), length(bad_report.malformed_dois)],
+        [&quot;Unused BibTeX keys&quot;, length(clean_report.unused_keys), length(bad_report.unused_keys)],
+        [&quot;Total audit issues&quot;, length(clean_report.issues), length(bad_report.issues)],
+    ]
+)</code></pre><pre><code class="nohighlight hljs">Clean bibliography audit: CitationAuditReport(PASSED, bib_entries=24, cited=13, missing=0, duplicate=0, malformed_dois=0, unused=11)</code></pre><table><tr><th style="text-align: left">Audit metric</th><th style="text-align: right">Clean references.bib</th><th style="text-align: right">Corrupted fixture</th></tr><tr><td style="text-align: left">Passed</td><td style="text-align: right">yes</td><td style="text-align: right">no</td></tr><tr><td style="text-align: left">Missing cited keys</td><td style="text-align: right">0</td><td style="text-align: right">11</td></tr><tr><td style="text-align: left">Duplicate BibTeX keys</td><td style="text-align: right">0</td><td style="text-align: right">1</td></tr><tr><td style="text-align: left">Malformed DOIs</td><td style="text-align: right">0</td><td style="text-align: right">2</td></tr><tr><td style="text-align: left">Unused BibTeX keys</td><td style="text-align: right">11</td><td style="text-align: right">1</td></tr><tr><td style="text-align: left">Total audit issues</td><td style="text-align: right">0</td><td style="text-align: right">15</td></tr></table><h2 id="Recording-Provenance-into-a-ResilienceCore.ModelLedger"><a class="docs-heading-anchor" href="#Recording-Provenance-into-a-ResilienceCore.ModelLedger">Recording Provenance into a <code>ResilienceCore.ModelLedger</code></a><a id="Recording-Provenance-into-a-ResilienceCore.ModelLedger-1"></a><a class="docs-heading-anchor-permalink" href="#Recording-Provenance-into-a-ResilienceCore.ModelLedger" title="Permalink"></a></h2><p>Finally, loading <code>ResilienceCore</code> activates <code>ModelProvenanceResilienceCoreExt</code>, which emits immutable <code>:parameterize</code> <code>DerivationEvent</code>s mapped onto <code>ResilienceCore</code> verification tiers (<code>:checked_runtime</code> for <code>:empirical</code> and <code>:meta_analysis</code>, <code>:heuristic</code> for <code>:proxy_taxon</code> and <code>:expert_elicitation</code>, and <code>:unverified</code> for <code>:knowledge_gap</code> parameters and <code>KnowledgeGap</code> entries).</p><pre><code class="language-julia hljs">model_ledger = ModelLedger(:upland_restoration_model)
+record_provenance!(model_ledger, ledger)
+vsummary = verification_summary(model_ledger)
+
+md_table(
+    [&quot;ResilienceCore audit metric&quot;, &quot;Value&quot;],
+    [
+        [&quot;Recorded DerivationEvents&quot;, length(model_ledger.events)],
+        [&quot;Runtime-checked events (empirical + meta)&quot;, vsummary[:checked_runtime]],
+        [&quot;Heuristic events (proxy + expert)&quot;, vsummary[:heuristic]],
+        [&quot;Unverified events (knowledge gaps)&quot;, vsummary[:unverified]],
+        [&quot;Recorded non-empirical share&quot;, &quot;$(round(100 * model_ledger.metadata[:non_empirical_share]; digits = 1))%&quot;],
+    ]
+)</code></pre><table><tr><th style="text-align: left">ResilienceCore audit metric</th><th style="text-align: right">Value</th></tr><tr><td style="text-align: left">Recorded DerivationEvents</td><td style="text-align: right">13</td></tr><tr><td style="text-align: left">Runtime-checked events (empirical + meta)</td><td style="text-align: right">3</td></tr><tr><td style="text-align: left">Heuristic events (proxy + expert)</td><td style="text-align: right">3</td></tr><tr><td style="text-align: left">Unverified events (knowledge gaps)</td><td style="text-align: right">7</td></tr><tr><td style="text-align: left">Recorded non-empirical share</td><td style="text-align: right">62.5%</td></tr></table><p>This single <code>ModelLedger</code> now binds evidentiary provenance directly to downstream dynamical composition, coarsening bounds, and decision certificates without introducing any heavy dependencies into <code>ModelProvenance.jl</code>.</p><h2 id="References"><a class="docs-heading-anchor" href="#References">References</a><a id="References-1"></a><a class="docs-heading-anchor-permalink" href="#References" title="Permalink"></a></h2><ul><li>Anttila, Katja, Rashpal S. Dhillon, Elizabeth G. Boulding, et al. 2013. “Variation in Temperature Tolerance Among Families of Atlantic Salmon (Salmo salar) Is Associated with Hypoxia Tolerance, Ventricle Size and Myoglobin Level.” <em>Journal of Experimental Biology</em> 216 (7): 1183–90. <a href="https://doi.org/10.1242/jeb.080556">https://doi.org/10.1242/jeb.080556</a>.</li></ul><ul><li>Baroudy, E., and J. M. Elliott. 1994. “The Critical Thermal Limits for Juvenile Arctic Charr Salvelinus alpinus.” <em>Journal of Fish Biology</em> 45 (6): 1041–53. <a href="https://doi.org/10.1111/j.1095-8649.1994.tb01071.x">https://doi.org/10.1111/j.1095-8649.1994.tb01071.x</a>.</li></ul><ul><li>Burgman, Mark A. 2005. <em>Risks and Decisions for Conservation and Environmental Management</em>. Cambridge University Press. <a href="https://doi.org/10.1017/CBO9780511614279">https://doi.org/10.1017/CBO9780511614279</a>.</li></ul><ul><li>Cooke, Roger M. 1991. <em>Experts in Uncertainty: Opinion and Subjective Probability in Science</em>. Oxford University Press.</li></ul><ul><li>Evans, Chris D., Mike Peacock, Andy J. Baird, et al. 2021. “Overriding Water Table Control on Managed Peatland Greenhouse Gas Emissions.” <em>Nature</em> 593 (7860): 548–52. <a href="https://doi.org/10.1038/s41586-021-03523-1">https://doi.org/10.1038/s41586-021-03523-1</a>.</li></ul><ul><li>Hemming, Victoria, Mark A. Burgman, Anca M. Hanea, Marissa F. McBride, and Bonnie C. Wintle. 2018. “A Practical Guide to Structured Expert Elicitation Using the IDEA Protocol.” <em>Methods in Ecology and Evolution</em> 9 (1): 169–80. <a href="https://doi.org/10.1111/2041-210X.12857">https://doi.org/10.1111/2041-210X.12857</a>.</li></ul><ul><li>Hemming, Victoria, Terry V. Walshe, Anca M. Hanea, Fiona Fidler, and Mark A. Burgman. 2018. “Eliciting Improved Quantitative Judgements Using the IDEA Protocol: A Case Study in Natural Resource Management.” <em>PLOS ONE</em> 13 (6): e0198468. <a href="https://doi.org/10.1371/journal.pone.0198468">https://doi.org/10.1371/journal.pone.0198468</a>.</li></ul><ul><li>Pouillot, Régis, and Marie-Laure Delignette-Muller. 2010. “Evaluating Variability and Uncertainty Separately in Microbial Quantitative Risk Assessment Using Two R Packages.” <em>International Journal of Food Microbiology</em> 142 (3): 330–40. <a href="https://doi.org/10.1016/j.ijfoodmicro.2010.07.011">https://doi.org/10.1016/j.ijfoodmicro.2010.07.011</a>.</li></ul><ul><li>Regan, Helen M., Mark Colyvan, and Mark A. Burgman. 2002. “A Taxonomy and Treatment of Uncertainty for Ecology and Conservation Biology.” <em>Ecological Applications</em> 12 (2): 618–28. <a href="https://doi.org/10.1890/1051-0761(2002)012%5B0618:ATATOU%5D2.0.CO;2">https://doi.org/10.1890/1051-0761(2002)012%5B0618:ATATOU%5D2.0.CO;2</a>.</li></ul><ul><li>Stirling, Andy. 2008. “‘Opening up’ and ‘Closing down’: Power, Participation, and Pluralism in the Social Appraisal of Technology.” <em>Science, Technology, &amp; Human Values</em> 33 (2): 262–94. <a href="https://doi.org/10.1177/0162243907311265">https://doi.org/10.1177/0162243907311265</a>.</li></ul><ul><li>Stirling, Andy. 2010. “Keep It Complex.” <em>Nature</em> 468 (7327): 1029–31. <a href="https://doi.org/10.1038/4681029a">https://doi.org/10.1038/4681029a</a>.</li></ul><ul><li>Turetsky, Merritt R., David J. Weston, William D. Cox, Caitlin Petro, and A. Jonathan Shaw. 2025. “The Challenging but Unique Eco-Evolutionary Aspects of <em>Sphagnum</em> Moss.” <em>New Phytologist</em> 247: 1608–21. <a href="https://doi.org/10.1111/nph.70233">https://doi.org/10.1111/nph.70233</a>.</li></ul><ul><li>Walker, Warren E., Poul Harremoës, Jan Rotmans, et al. 2003. “Defining Uncertainty: A Conceptual Basis for Uncertainty Management in Model-Based Decision Support.” <em>Integrated Assessment</em> 4 (1): 5–17. <a href="https://doi.org/10.1076/iaij.4.1.5.16466">https://doi.org/10.1076/iaij.4.1.5.16466</a>.</li></ul></article><nav class="docs-footer"><a class="docs-footer-prevpage" href="../../guide/">« User Guide</a><a class="docs-footer-nextpage" href="../02_provenance_to_voi_triage/">From Provenance-Graded Knowledge Gaps to Value-of-Information Research Triage »</a><div class="flexbox-break"></div><p class="footer-message">Powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.20.0 on <span class="colophon-date" title="Saturday 5 December 2026 00:04">Saturday 5 December 2026</span>. Using Julia version 1.13.4.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></html>
