@@ -1,6 +1,6 @@
 name = "ModelProvenance"
 uuid = "652e14c7-b9be-435a-ab9a-9dbf84f10d7a"
-version = "0.1.0"
+version = "0.1.1"
 authors = ["Simon Frost <sdwfrost@gmail.com>"]
 
 [deps]

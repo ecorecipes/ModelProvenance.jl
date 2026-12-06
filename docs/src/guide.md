@@ -34,6 +34,88 @@ two orthogonal dimensions:
 [`EvidenceLedger`](@ref) or any user-defined struct exposing `.parameters`,
 `.knowledge_gaps`, and `.key_citations` (such as `EcologicalCaseStudies.CaseStudySpec`).
 
+## ECC Commitment Ledgers (Normative & Conceptual Provenance)
+
+Alongside the epistemic [`EvidenceLedger`](@ref), `ModelProvenance.jl` provides a
+symmetric [`CommitmentLedger`](@ref) for recording and auditing the conceptual and
+normative commitments underlying essentially contested ecological concepts (ECCs),
+following Newman & Peres-Neto (2026, *Ecological Monographs*,
+`10.1002/ecm.70098`, Table 4 and Box 4):
+
+1. **Three commitment layers** ([`VALID_COMMITMENT_LAYERS`](@ref)):
+   - `:substantive` — normative or conceptual choices specifying *what matters* (focal
+     ecological values, boundaries, or assessment purposes). Defaults to
+     `data_resolvable = false`.
+   - `:representational` — operationalisation and mathematical formalisation choices
+     linking substantive concepts to model quantities (weighting, scaling, aggregation,
+     or utility curvature). Defaults to `data_resolvable = false`.
+   - `:technical` — statistical, computational, or estimation choices conditional on
+     fixed substantive and representational commitments. Defaults to
+     `data_resolvable = true`.
+2. **Nine contestation dimensions** ([`VALID_CONTESTATION_DIMENSIONS`](@ref)):
+   All eight dimensions of Newman & Peres-Neto Table 4 (`:element_weighting`,
+   `:spatial_scale`, `:scale_representation`, `:biological_dimension`, `:unit_boundary`,
+   `:membership_scope`, `:temporal_frame`, `:assessment_purpose`) plus
+   decision-theoretic `:utility_curvature`.
+3. **Epistemic/normative discipline**:
+   Constructing a [`ConceptualCommitment`](@ref) validates non-empty `chosen` and
+   `justification`, valid `layer` and `dimension`, and enforces the boundary between
+   data-resolvable technical choices and non-data-resolvable normative judgements—throwing
+   [`ProvenanceValidationError`](@ref) on any mismatch unless `allow_override = true` is
+   explicitly passed.
+4. **Verification, analytics, consequentiality annotation, and Box 4 disclosure**:
+   - [`verify_commitments`](@ref) performs fail-closed checks on unique IDs, documented
+     alternatives (`require_alternatives = true`), required citations
+     (`require_citations = false`), and external bibliography key membership against
+     `bib_keys` (throwing [`CitationAuditError`](@ref) on unknown keys).
+   - [`layer_counts`](@ref), [`dimension_counts`](@ref),
+     [`consequential_commitments`](@ref), [`data_resolvable_split`](@ref),
+     [`commitment_summary`](@ref), and [`commitments_table`](@ref) summarise and export
+     commitments via `Tables.jl`.
+   - [`annotate_consequential_commitments`](@ref) returns a new
+     [`CommitmentLedger`](@ref) with `consequential` flags populated either from an
+     explicit `AbstractDict` / `NamedTuple` mapping commitment `id`, `dimension`, or
+     `layer` to `Bool`, or from any duck-typed conception audit object exposing
+     `:unanimous_actions`, `:contestation_regime`, or `:frame_voi` (with optional
+     `dimension_flags`).
+   - [`render_commitments_markdown`](@ref) formats Substantive, Representational, and
+     Technical commitments into a pure GitHub-flavoured Markdown Box 4 Methods and
+     Discussion disclosure with zero raw HTML.
+
+```julia
+using ModelProvenance, Tables
+
+c_sub = ConceptualCommitment(
+    :c_purpose, :biodiversity, :substantive, :assessment_purpose,
+    "Prioritise persistence of endemic cold-water salmonids",
+    ["Maximise total species richness", "Maximise functional dispersion"],
+    "Statutory conservation mandate for Arctic charr lochs.";
+    citations = ["Newman2026"]
+)
+c_rep = ConceptualCommitment(
+    :c_weight, :biodiversity, :representational, :element_weighting,
+    "Hill number q = 1 (Shannon exponential diversity)",
+    ["Hill number q = 0 (richness)", "Hill number q = 2 (inverse Simpson)"],
+    "Balances rare endemics against dominant taxa without overweighting singletons.";
+    citations = ["Newman2026"]
+)
+c_tech = ConceptualCommitment(
+    :c_est, :biodiversity, :technical, :scale_representation,
+    "Coverage-standardised Chao-Jost estimator",
+    ["Raw observed count", "Rarefaction to minimum sample size"],
+    "Reduces sampling-completeness bias across unequally surveyed lochs.";
+    citations = ["Newman2026"]
+)
+
+cledger = CommitmentLedger("Upland Loch Assessment", [c_sub, c_rep, c_tech])
+verify_commitments(cledger; bib_keys = ["Newman2026"])
+annotated = annotate_consequential_commitments(
+    cledger,
+    (; unanimous_actions = Symbol[], contestation_regime = :contested)
+)
+render_commitments_markdown(annotated)
+```
+
 ## Fail-Closed BibTeX and DOI Auditing
 
 [`audit_citations`](@ref) parses a `.bib` file or BibTeX string with

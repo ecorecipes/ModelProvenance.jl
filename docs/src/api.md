@@ -36,6 +36,24 @@ KnowledgeGap
 EvidenceLedger
 ```
 
+## Normative & Conceptual Commitment Ledgers
+
+```@docs
+VALID_COMMITMENT_LAYERS
+VALID_CONTESTATION_DIMENSIONS
+ConceptualCommitment
+CommitmentLedger
+verify_commitments
+layer_counts
+dimension_counts
+consequential_commitments
+data_resolvable_split
+commitment_summary
+commitments_table
+render_commitments_markdown
+annotate_consequential_commitments
+```
+
 ## Provenance Verification, Summaries & `Tables.jl` Views
 
 ```@docs

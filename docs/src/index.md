@@ -1,9 +1,10 @@
 # ModelProvenance.jl
 
 Machine-auditable evidence provenance, an operational eight-class ecological knowledge-gap
-typology, fail-closed BibTeX and DOI citation auditing, and lightweight weak-dependency
-bridges into `ResilienceCore.jl`, `DecisionAnalysis.jl`, and `ExpertElicitation.jl` for
-Julia 1.13 in the `ecorecipes` ecosystem.
+typology, normative and conceptual commitment ledgers (Newman & Peres-Neto, 2026,
+*Ecological Monographs*, Table 4 & Box 4), fail-closed BibTeX and DOI citation auditing,
+and lightweight weak-dependency bridges into `ResilienceCore.jl`, `DecisionAnalysis.jl`,
+and `ExpertElicitation.jl` for Julia 1.13 in the `ecorecipes` ecosystem.
 
 ## Design Goals
 
@@ -15,6 +16,12 @@ Julia 1.13 in the `ecorecipes` ecosystem.
   `EcologicalCaseStudies.jl`, while adding the orthogonal reducibility axis
   ([`VALID_UNCERTAINTY_AXES`](@ref)), full gap taxonomy ([`VALID_GAP_CLASSES`](@ref)),
   proxy transfer-bias notes, and closure-study cost estimates.
+- **Normative and conceptual commitment ledgers**: [`ConceptualCommitment`](@ref),
+  [`CommitmentLedger`](@ref), [`VALID_COMMITMENT_LAYERS`](@ref),
+  [`VALID_CONTESTATION_DIMENSIONS`](@ref), [`verify_commitments`](@ref),
+  [`annotate_consequential_commitments`](@ref), and [`render_commitments_markdown`](@ref)
+  separate data-resolvable `:technical` choices from normative `:substantive` and
+  `:representational` judgements in a symmetric Box 4 Methods and Discussion disclosure.
 - **Fail-closed bibliographic verification**: [`parse_bibtex_entries`](@ref),
   [`validate_doi_syntax`](@ref), and [`audit_citations`](@ref) detect missing citation
   keys, duplicate BibTeX keys, malformed DOIs (such as LaTeX `\%` escapes or URL

@@ -11,10 +11,14 @@ abstract type ModelProvenanceError <: Exception end
 """
     ProvenanceValidationError(ledger_id::Symbol, subject::Symbol, message::AbstractString)
 
-Raised by [`verify_provenance`](@ref) when a provenance ledger violates structural or
-evidentiary integrity invariants (for example duplicate parameter or gap identifiers,
-dangling gap parameter references, `:knowledge_gap` parameters lacking a linked
-[`KnowledgeGap`](@ref), or an empty gap register when `require_gaps = true`).
+Raised by [`verify_provenance`](@ref), [`ConceptualCommitment`](@ref),
+[`CommitmentLedger`](@ref), or [`verify_commitments`](@ref) when a provenance or
+commitment ledger violates structural, epistemic/normative, or evidentiary integrity
+invariants (for example duplicate parameter, gap, or commitment identifiers, dangling
+gap parameter references, `:knowledge_gap` parameters lacking a linked
+[`KnowledgeGap`](@ref), an empty gap register when `require_gaps = true`, missing
+alternatives in a [`CommitmentLedger`](@ref), or a mismatch between commitment `layer`
+and `data_resolvable` without `allow_override = true`).
 """
 struct ProvenanceValidationError <: ModelProvenanceError
     ledger_id::Symbol
@@ -40,7 +44,8 @@ end
 
 Raised by [`audit_citations`](@ref) when `strict = true` and one or more bibliographic
 audit checks fail (missing citation keys, duplicate BibTeX keys, malformed DOIs, or
-unused bibliography entries when `check_unused = true`).
+unused bibliography entries when `check_unused = true`), or by [`verify_commitments`](@ref)
+when a [`CommitmentLedger`](@ref) cites keys absent from `bib_keys`.
 """
 struct CitationAuditError <: ModelProvenanceError
     n_issues::Int

@@ -3,7 +3,7 @@ using ModelProvenance
 using Tables
 using Test
 
-@testset "ModelProvenance" begin
+@testset verbose = true "ModelProvenance" begin
     # Must run BEFORE loading weak-dependency companion packages so
     # MissingProvenanceExtensionError stubs are genuinely exercised.
     include("test_extension_stubs.jl")
@@ -15,6 +15,7 @@ using Test
     include("test_types_and_ledger.jl")
     include("test_verify.jl")
     include("test_bibtex.jl")
+    include("test_commitments.jl")
     include("test_extensions.jl")
     include("test_docstrings.jl")
     include("test_aqua.jl")
