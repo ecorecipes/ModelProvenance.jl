@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="referrer" content="no-referrer"/><title>From Provenance-Graded Knowledge Gaps to Value-of-Information Research Triage · ModelProvenance.jl</title><meta name="title" content="From Provenance-Graded Knowledge Gaps to Value-of-Information Research Triage · ModelProvenance.jl"/><meta property="og:title" content="From Provenance-Graded Knowledge Gaps to Value-of-Information Research Triage · ModelProvenance.jl"/><meta property="twitter:title" content="From Provenance-Graded Knowledge Gaps to Value-of-Information Research Triage · ModelProvenance.jl"/><meta name="description" content="Documentation for ModelProvenance.jl."/><meta property="og:description" content="Documentation for ModelProvenance.jl."/><meta property="twitter:description" content="Documentation for ModelProvenance.jl."/><meta property="og:url" content="https://ecorecipes.github.io/ModelProvenance.jl/tutorials/02_provenance_to_voi_triage/"/><meta property="twitter:url" content="https://ecorecipes.github.io/ModelProvenance.jl/tutorials/02_provenance_to_voi_triage/"/><link rel="canonical" href="https://ecorecipes.github.io/ModelProvenance.jl/tutorials/02_provenance_to_voi_triage/"/><script data-outdated-warner src="../../assets/warner.js"></script><link href="https://cdnjs.cloudflare.com/ajax/libs/lato-font/3.0.0/css/lato-font.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/juliamono/0.63.2/juliamono.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/fontawesome.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/solid.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/brands.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.8/katex.min.css" rel="stylesheet" type="text/css"/><script>documenterBaseURL="../.."</script><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.6/require.min.js" data-main="../../assets/documenter.js"></script><script src="../../search_index.js"></script><script src="../../siteinfo.js"></script><script src="../../../versions.js"></script><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/catppuccin-mocha.css" data-theme-name="catppuccin-mocha"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/catppuccin-macchiato.css" data-theme-name="catppuccin-macchiato"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/catppuccin-frappe.css" data-theme-name="catppuccin-frappe"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/catppuccin-latte.css" data-theme-name="catppuccin-latte"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/documenter-dark.css" data-theme-name="documenter-dark" data-theme-primary-dark/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/documenter-light.css" data-theme-name="documenter-light" data-theme-primary/><script src="../../assets/themeswap.js"></script></head><body><div id="documenter"><nav class="docs-sidebar"><div class="docs-package-name"><span class="docs-autofit"><a href="../../">ModelProvenance.jl</a></span></div><button class="docs-search-query input is-rounded is-small is-clickable my-2 mx-auto py-1 px-2" id="documenter-search-query">Search docs (Ctrl + /)</button><ul class="docs-menu"><li><a class="tocitem" href="../../">Home</a></li><li><a class="tocitem" href="../../guide/">User Guide</a></li><li><span class="tocitem">Tutorials</span><ul><li><a class="tocitem" href="../01_eight_class_provenance_audit/">Eight-Class Evidence Provenance, Calibrated Expert Elicitation, and Fail-Closed Citation Auditing</a></li><li class="is-active"><a class="tocitem" href>From Provenance-Graded Knowledge Gaps to Value-of-Information Research Triage</a><ul class="internal"><li><a class="tocitem" href="#Why-Domain-Priority-and-Interval-Width-Fail-as-Research-Triage-Rules"><span>Why Domain Priority and Interval Width Fail as Research Triage Rules</span></a></li><li><a class="tocitem" href="#Formulating-the-Provenance-Ledger-and-Decision-Problem"><span>Formulating the Provenance Ledger and Decision Problem</span></a></li><li><a class="tocitem" href="#Live-Provenance-to-VOI-Triage-with-audit_provenance_voi"><span>Live Provenance-to-VOI Triage with <code>audit_provenance_voi</code></span></a></li><li><a class="tocitem" href="#Exporting-the-Triage-Audit-Back-to-Downstream-Pipelines"><span>Exporting the Triage Audit Back to Downstream Pipelines</span></a></li><li><a class="tocitem" href="#References"><span>References</span></a></li></ul></li></ul></li><li><a class="tocitem" href="../../api/">API Reference</a></li></ul><div class="docs-version-selector field has-addons"><div class="control"><span class="docs-label button is-static is-size-7">Version</span></div><div class="docs-selector control is-expanded"><div class="select is-fullwidth is-size-7"><select id="documenter-version-selector"></select></div></div></div></nav><div class="docs-main"><header class="docs-navbar"><a class="docs-sidebar-button docs-navbar-link fa-solid fa-bars is-hidden-desktop" id="documenter-sidebar-button" href="#"></a><nav class="breadcrumb"><ul class="is-hidden-mobile"><li><a class="is-disabled">Tutorials</a></li><li class="is-active"><a href>From Provenance-Graded Knowledge Gaps to Value-of-Information Research Triage</a></li></ul><ul class="is-hidden-tablet"><li class="is-active"><a href>From Provenance-Graded Knowledge Gaps to Value-of-Information Research Triage</a></li></ul></nav><div class="docs-right"><a class="docs-navbar-link" href="https://github.com/ecorecipes/ModelProvenance.jl" title="View the repository on GitHub"><span class="docs-icon fa-brands"></span><span class="docs-label is-hidden-touch">GitHub</span></a><a class="docs-navbar-link" href="https://github.com/ecorecipes/ModelProvenance.jl/blob/main/docs/src/tutorials/02_provenance_to_voi_triage.md" title="Edit source on GitHub"><span class="docs-icon fa-solid"></span></a><a class="docs-settings-button docs-navbar-link fa-solid fa-gear" id="documenter-settings-button" href="#" title="Settings"></a><a class="docs-article-toggle-button fa-solid fa-chevron-up" id="documenter-article-toggle-button" href="javascript:;" title="Collapse all docstrings"></a></div></header><article class="content" id="documenter-page"><h1 id="From-Provenance-Graded-Knowledge-Gaps-to-Value-of-Information-Research-Triage"><a class="docs-heading-anchor" href="#From-Provenance-Graded-Knowledge-Gaps-to-Value-of-Information-Research-Triage">From Provenance-Graded Knowledge Gaps to Value-of-Information Research Triage</a><a id="From-Provenance-Graded-Knowledge-Gaps-to-Value-of-Information-Research-Triage-1"></a><a class="docs-heading-anchor-permalink" href="#From-Provenance-Graded-Knowledge-Gaps-to-Value-of-Information-Research-Triage" title="Permalink"></a></h1><p>Simon Frost</p><ul><li><a href="#why-domain-priority-and-interval-width-fail-as-research-triage-rules">Why Domain Priority and Interval Width Fail as Research Triage Rules</a></li><li><a href="#formulating-the-provenance-ledger-and-decision-problem">Formulating the Provenance Ledger and Decision Problem</a></li><li><a href="#live-provenance-to-voi-triage-with-audit_provenance_voi">Live Provenance-to-VOI Triage with <code>audit_provenance_voi</code></a></li><li><a href="#exporting-the-triage-audit-back-to-downstream-pipelines">Exporting the Triage Audit Back to Downstream Pipelines</a></li></ul><h2 id="Why-Domain-Priority-and-Interval-Width-Fail-as-Research-Triage-Rules"><a class="docs-heading-anchor" href="#Why-Domain-Priority-and-Interval-Width-Fail-as-Research-Triage-Rules">Why Domain Priority and Interval Width Fail as Research Triage Rules</a><a id="Why-Domain-Priority-and-Interval-Width-Fail-as-Research-Triage-Rules-1"></a><a class="docs-heading-anchor-permalink" href="#Why-Domain-Priority-and-Interval-Width-Fail-as-Research-Triage-Rules" title="Permalink"></a></h2><p>Once an ecological model’s parameters and knowledge gaps are documented in a machine-auditable <code>EvidenceLedger</code> (see <a href="../01_eight_class_provenance_audit/">Eight-Class Evidence Provenance, Calibrated Expert Elicitation, and Fail-Closed Citation Auditing</a>), managers still face a difficult allocation question: <strong>which knowledge gaps actually deserve empirical research funding before acting?</strong></p><p>Conventional ecological workflows typically rank research targets by pre-VOI domain intuition (marking most unmeasured biological rates as <code>:high</code> priority), by literature interval width, or by variance-based sensitivity indices (Saltelli et al. 2019). Statistical decision theory (Blackwell 1953; Raiffa and Schlaifer 1961; Howard 1966) and its ecological applications (Yokota and Thompson 2004; Runge et al. 2011; Williams et al. 2011; Canessa et al. 2015; Bolam et al. 2019) show why those heuristics systematically misallocate finite monitoring budgets:</p><ul><li>A biological parameter with wide uncertainty can have <strong>strictly zero Expected Value of Partial Perfect Information (<span>$\mathrm{EVPPI} = 0$</span>)</strong> if it shifts competing management options together without reversing their ranking.</li><li>A monitoring assay with positive <strong>Expected Value of Sample Information (<span>$\mathrm{EVSI} &gt; 0$</span>)</strong> can still deliver <strong>negative Expected Net Benefit of Sampling (<span>$\mathrm{ENBS} = \mathrm{EVSI} - c &lt; 0$</span>)</strong> when study cost exceeds the decision gain.</li><li>A cheap passive monitoring proxy with large <strong>Blackwell deficiency</strong> <span>$\delta(K_{\text{proxy}}, K_{\text{ref}})$</span> (Blackwell 1953) can fail to resolve the action-switching state entirely, collapsing to <span>$\mathrm{EVSI} = 0$</span>.</li><li>Conversely, resolving a low-cost <strong>governance or structural gap</strong> can unlock far higher net welfare than an expensive biological parameter study.</li></ul><p>In this vignette we load <code>DecisionAnalysis</code> alongside <code>ModelProvenance</code> to activate <code>ModelProvenanceDecisionAnalysisExt</code> and run live decision-theoretic research triage (<code>audit_provenance_voi</code>) across a coastal biocontrol and invasive-species management problem inspired by Hydra cannibalism-rebound dynamics (Abrams 2009; Regan et al. 2005).</p><h2 id="Formulating-the-Provenance-Ledger-and-Decision-Problem"><a class="docs-heading-anchor" href="#Formulating-the-Provenance-Ledger-and-Decision-Problem">Formulating the Provenance Ledger and Decision Problem</a><a id="Formulating-the-Provenance-Ledger-and-Decision-Problem-1"></a><a class="docs-heading-anchor-permalink" href="#Formulating-the-Provenance-Ledger-and-Decision-Problem" title="Permalink"></a></h2><p>Consider an invasive crustacean outbreak where managers choose among three interventions:</p><ul><li><code>:no_intervention</code> (baseline monitoring only),</li><li><code>:intensive_culling</code> (high immediate removal, vulnerable to juvenile Hydra cannibalism rebound when adult cannibalism is strong (Abrams 2009) and contingent on fisher compliance),</li><li><code>:targeted_biocontrol</code> (native predator protection + selective trapping, robust against rebound and lower conflict, with moderate baseline cost).</li></ul><p>Four binary uncertainties span all four classes in <code>VALID_GAP_CLASSES</code>:</p><ol><li><strong><code>gap_larval_openness</code></strong> (<code>:parametric</code>, rated <code>:high</code> by domain  intuition): pelagic larval subsidy strength (<code>closed</code> vs <code>open</code>),  shifting absolute biomass in every action nearly identically.</li><li><strong><code>gap_hydra_rebound</code></strong> (<code>:structural</code>, rated <code>:high</code>): whether  removing large adults triggers compensatory juvenile survival  rebound (<code>none</code> vs <code>strong</code>).</li><li><strong><code>gap_monitoring_proxy</code></strong> (<code>:observational_proxy</code>, rated <code>:high</code>):  whether passive catch-per-unit-effort plankton tows detect rebound  states compared with a calibrated juvenile trap-ratio survey.</li><li><strong><code>gap_fisher_compliance</code></strong> (<code>:governance_value_frame</code>, rated  <code>:high</code>): whether commercial fishers comply with selective gear  rules (<code>high_compliance</code> vs <code>low_compliance</code>).</li><li><strong><code>gap_bycatch_cost</code></strong> (<code>:parametric</code>, rated <code>:medium</code>): minor  incidental bycatch penalty left unpriced in the first screening  round to illustrate <code>:unpriced</code> tracking.</li></ol><pre><code class="language-julia hljs">include(&quot;../_common.jl&quot;)
+using DecisionAnalysis
+using ModelProvenance
+using Plots
+using Tables
+
+params = LiteratureParameter[
+    LiteratureParameter(
+        :baseline_mortality, &quot;Natural adult mortality rate&quot;,
+        0.42, 0.34, 0.50, &quot;yr^-1&quot;, :empirical, [&quot;Abrams2009&quot;],
+        &quot;Estuarine focal population&quot;, &quot;Baseline mark-recapture mortality rate.&quot;
+    ),
+    LiteratureParameter(
+        :larval_openness, &quot;Pelagic larval recruitment subsidy&quot;,
+        0.50, 0.10, 0.90, &quot;fraction&quot;, :knowledge_gap, String[],
+        &quot;Coastal lagoon&quot;, &quot;Broad unmeasured scoping prior; shifts background abundance.&quot;
+    ),
+    LiteratureParameter(
+        :compliance_rate, &quot;Commercial fisher gear-compliance probability&quot;,
+        0.60, 0.25, 0.90, &quot;probability&quot;, :knowledge_gap, String[],
+        &quot;Local artisanal fleet&quot;, &quot;Unmeasured behavioural compliance under novel gear rules.&quot;
+    ),
+    LiteratureParameter(
+        :bycatch_penalty, &quot;Incidental non-target bycatch penalty&quot;,
+        0.15, 0.05, 0.30, &quot;utility units&quot;, :knowledge_gap, String[],
+        &quot;Estuarine trap fishery&quot;, &quot;Low-magnitude operational cost awaiting pilot data.&quot;
+    ),
+]
+
+gaps = KnowledgeGap[
+    KnowledgeGap(
+        :gap_larval_openness, :larval_openness,
+        &quot;Degree of open-coast larval replenishment is unmeasured.&quot;,
+        &quot;Alters total standing stock across all management actions.&quot;,
+        &quot;Binary state axis (closed vs open) + exact EVPPI.&quot;,
+        &quot;Multi-vessel coastal plankton-tow larval survey.&quot;,
+        :high;
+        gap_class = :parametric,
+        uncertainty_axis = :epistemic,
+        estimated_study_cost = 1.60
+    ),
+    KnowledgeGap(
+        :gap_hydra_rebound, :structural,
+        &quot;Strength of adult-on-juvenile cannibalism rebound under culling is unknown.&quot;,
+        &quot;Strong Hydra rebound turns intensive culling net-negative relative to biocontrol.&quot;,
+        &quot;Competing structural hypotheses (none vs strong rebound) + EVSI/ENBS.&quot;,
+        &quot;Calibrated juvenile-to-adult trap-ratio survey across 12 estuaries.&quot;,
+        :high;
+        gap_class = :structural,
+        uncertainty_axis = :epistemic,
+        estimated_study_cost = 0.60
+    ),
+    KnowledgeGap(
+        :gap_monitoring_proxy, :observational_proxy,
+        &quot;Passive plankton-tow surveys garble latent juvenile rebound states.&quot;,
+        &quot;Fails to trigger an early switch away from counterproductive culling.&quot;,
+        &quot;Experiment kernel audited via EVSI, ENBS, and Blackwell deficiency.&quot;,
+        &quot;High-cost offshore acoustic-and-plankton monitoring programme.&quot;,
+        :high;
+        gap_class = :observational_proxy,
+        uncertainty_axis = :mixed,
+        estimated_study_cost = 1.80
+    ),
+    KnowledgeGap(
+        :gap_fisher_compliance, :compliance_rate,
+        &quot;Fisher compliance with selective biocontrol zones is uncertain.&quot;,
+        &quot;Low compliance severely erodes biocontrol effectiveness relative to intensive culling.&quot;,
+        &quot;Governance state axis + stakeholder consultation EVSI/ENBS.&quot;,
+        &quot;Structured co-management consultation with harbour cooperatives.&quot;,
+        :high;
+        gap_class = :governance_value_frame,
+        uncertainty_axis = :epistemic,
+        estimated_study_cost = 0.20
+    ),
+    KnowledgeGap(
+        :gap_bycatch_cost, :bycatch_penalty,
+        &quot;Exact non-target bycatch penalty for selective traps is unmeasured.&quot;,
+        &quot;Minor adjustment to operational trap deployment cost.&quot;,
+        &quot;Deferred to Phase 2 sensitivity check.&quot;,
+        &quot;On-board observer audit during pilot rollout.&quot;,
+        :medium;
+        gap_class = :parametric,
+        uncertainty_axis = :epistemic,
+        estimated_study_cost = 0.50
+    ),
+]
+
+ledger = EvidenceLedger(
+    :estuarine_biocontrol_triage,
+    &quot;Estuarine Invasive-Species Biocontrol Triage&quot;,
+    &quot;Coastal lagoon invasive crab management&quot;,
+    params,
+    gaps,
+    [
+        &quot;Abrams2009&quot;, &quot;Blackwell1953&quot;, &quot;Bolam2019&quot;, &quot;Canessa2015&quot;,
+        &quot;Howard1966&quot;, &quot;RaiffaSchlaifer1961&quot;, &quot;Regan2005&quot;, &quot;Runge2011&quot;,
+        &quot;Saltelli2019&quot;, &quot;Williams2011&quot;, &quot;YokotaThompson2004&quot;,
+    ],
+    &quot;Decision-theoretic triage linking an eight-class EvidenceLedger to exact VOI.&quot;
+)
+verify_provenance(ledger)</code></pre><pre><code class="nohighlight hljs">(id = :estuarine_biocontrol_triage, n_parameters = 4, n_gaps = 5, grade_counts = Dict(:empirical =&gt; 1, :meta_analysis =&gt; 0, :proxy_taxon =&gt; 0, :expert_elicitation =&gt; 0, :knowledge_gap =&gt; 3), gap_class_counts = Dict(:parametric =&gt; 2, :observational_proxy =&gt; 1, :structural =&gt; 1, :governance_value_frame =&gt; 1), uncertainty_axis_counts = Dict(:mixed =&gt; 1, :aleatory =&gt; 0, :epistemic =&gt; 8), non_empirical_share = 0.75)</code></pre><p>Next we construct the exact 8-state <code>DecisionAnalysis.DecisionProblem</code> crossing <code>(larval_openness ∈ {closed, open}) × (hydra_rebound ∈ {none, strong}) × (compliance ∈ {high, low})</code>, together with a noiseless structural-rebound reference benchmark (<code>exp_rebound_ref</code>) and four candidate observation experiments (<code>DecisionAnalysis.Experiment</code>):</p><ul><li><code>exp_rebound_ref</code>: ideal noiseless rebound-state stress test (cost <code>0.0</code>), used as the reference channel for Blackwell deficiency <span>$\delta(K, K_{\text{ref}})$</span>.</li><li><code>exp_plankton</code>: high-sensitivity larval survey (cost <code>1.60</code>) that accurately detects <code>larval_openness</code> (<code>0.90 / 0.10</code>) but carries zero information about <code>hydra_rebound</code> or <code>compliance</code>.</li><li><code>exp_trap_ratio</code>: calibrated juvenile trap-ratio survey (cost <code>0.60</code>) resolving <code>hydra_rebound</code> with <code>0.90 / 0.10</code> sensitivity/specificity.</li><li><code>exp_expensive_proxy</code>: costly offshore proxy assay (cost <code>1.80</code>) with weak, garbled rebound discrimination (<code>0.68 / 0.32</code>).</li><li><code>exp_dialogue</code>: low-cost co-management consultation (cost <code>0.20</code>) resolving <code>compliance</code> with <code>0.90 / 0.10</code> accuracy.</li></ul><pre><code class="language-julia hljs">states = Symbol[
+    :closed_none_high, :closed_none_low,
+    :closed_strong_high, :closed_strong_low,
+    :open_none_high, :open_none_low,
+    :open_strong_high, :open_strong_low,
+]
+actions = [:no_intervention, :intensive_culling, :targeted_biocontrol]
+
+# Larval openness adds +1.5 uniformly to every action (large variance, zero rank reversal).
+# Hydra rebound reverses intensive_culling vs targeted_biocontrol.
+# Low compliance sharply degrades targeted_biocontrol, favouring intensive_culling or no_intervention.
+Q = [
+    0.0   0.0   0.0   0.0   1.5   1.5   1.5   1.5;   # no_intervention
+    7.5   7.2  -1.5  -1.8   9.0   8.7   0.0  -0.3;   # intensive_culling
+    7.0   0.2   6.8   0.1   8.5   1.7   8.3   1.6    # targeted_biocontrol
+]
+
+# Prior belief across the 8 joint states (uniform 1/8 each).
+belief = FiniteBelief(states, fill(1.0 / 8.0, 8))
+payoff = PayoffTable(actions, states, Q)
+dp = DecisionProblem(payoff, belief; baseline = :no_intervention)
+
+# State partitions for exact single-gap EVPPI
+part_larval = [:closed, :closed, :closed, :closed, :open, :open, :open, :open]
+part_rebound = [:none, :none, :strong, :strong, :none, :none, :strong, :strong]
+part_compliance = [:high, :low, :high, :low, :high, :low, :high, :low]
+
+# Noiseless rebound reference channel and candidate empirical / governance studies
+exp_rebound_ref = Experiment(
+    [1.0 1.0 0.0 0.0 1.0 1.0 0.0 0.0;
+     0.0 0.0 1.0 1.0 0.0 0.0 1.0 1.0];
+    signals = [:ref_no_rebound, :ref_strong_rebound],
+    states = states,
+    cost = 0.0
+)
+
+exp_plankton = Experiment(
+    [0.90 0.90 0.90 0.90 0.10 0.10 0.10 0.10;
+     0.10 0.10 0.10 0.10 0.90 0.90 0.90 0.90];
+    signals = [:low_larvae, :high_larvae],
+    states = states,
+    cost = 1.60
+)
+
+exp_trap_ratio = Experiment(
+    [0.90 0.90 0.10 0.10 0.90 0.90 0.10 0.10;
+     0.10 0.10 0.90 0.90 0.10 0.10 0.90 0.90];
+    signals = [:no_rebound_sig, :rebound_sig],
+    states = states,
+    cost = 0.60
+)
+
+exp_expensive_proxy = Experiment(
+    [0.68 0.68 0.32 0.32 0.68 0.68 0.32 0.32;
+     0.32 0.32 0.68 0.68 0.32 0.32 0.68 0.68];
+    signals = [:proxy_quiet, :proxy_alert],
+    states = states,
+    cost = 1.80
+)
+
+exp_dialogue = Experiment(
+    [0.90 0.10 0.90 0.10 0.90 0.10 0.90 0.10;
+     0.10 0.90 0.10 0.90 0.10 0.90 0.10 0.90];
+    signals = [:consensus_ok, :compliance_risk],
+    states = states,
+    cost = 0.20
+)
+
+println(&quot;Act-now MEU choice: &quot;, first_choice(decide(dp, MaxExpectedUtility())))
+println(&quot;Headline EVPI: &quot;, round(Float64(evpi(dp)); digits = 4))</code></pre><pre><code class="nohighlight hljs">Act-now MEU choice: targeted_biocontrol
+Headline EVPI: 1.875</code></pre><h2 id="Live-Provenance-to-VOI-Triage-with-audit_provenance_voi"><a class="docs-heading-anchor" href="#Live-Provenance-to-VOI-Triage-with-audit_provenance_voi">Live Provenance-to-VOI Triage with <code>audit_provenance_voi</code></a><a id="Live-Provenance-to-VOI-Triage-with-audit_provenance_voi-1"></a><a class="docs-heading-anchor-permalink" href="#Live-Provenance-to-VOI-Triage-with-audit_provenance_voi" title="Permalink"></a></h2><p>Passing the <code>EvidenceLedger</code> and <code>DecisionProblem</code> directly to <code>audit_provenance_voi</code> computes exact <code>EVPI</code>, per-gap <code>EVPPI</code>, costed <code>EVSI</code> and <code>ENBS</code>, and exact Le Cam / Blackwell <code>deficiency</code> relative to <code>exp_rebound_ref</code>, then classifies every <code>KnowledgeGap</code> into an actionable research-triage decision.</p><pre><code class="language-julia hljs">audit = audit_provenance_voi(
+    ledger,
+    dp;
+    partitions = Dict(
+        :gap_larval_openness =&gt; part_larval,
+        :gap_hydra_rebound =&gt; part_rebound,
+        :gap_fisher_compliance =&gt; part_compliance,
+    ),
+    experiments = Dict(
+        :gap_larval_openness =&gt; exp_plankton,
+        :gap_hydra_rebound =&gt; exp_trap_ratio,
+        :gap_monitoring_proxy =&gt; exp_expensive_proxy,
+        :gap_fisher_compliance =&gt; exp_dialogue,
+    ),
+    reference_experiment = exp_rebound_ref,
+    tol = 1.0e-9
+)
+
+println(audit)
+
+rows = Tables.rowtable(audit)
+md_table(
+    [&quot;Gap ID&quot;, &quot;Class&quot;, &quot;Pre-VOI priority&quot;, &quot;EVPPI&quot;, &quot;EVSI&quot;, &quot;Cost&quot;, &quot;ENBS&quot;, &quot;Blackwell def.&quot;, &quot;Triage status&quot;],
+    [
+        [
+            r.gap_id,
+            r.gap_class,
+            r.priority,
+            r.evppi,
+            r.evsi,
+            r.estimated_study_cost,
+            r.enbs,
+            r.blackwell_deficiency,
+            r.triage_status,
+        ] for r in rows
+    ]
+)</code></pre><pre><code class="nohighlight hljs">ProvenanceVOIAudit(:estuarine_biocontrol_triage, evpi=1.875, gaps=5, zero_voi_high=1, neg_enbs=2, pos_enbs=2)</code></pre><table><tr><th style="text-align: left">Gap ID</th><th style="text-align: right">Class</th><th style="text-align: right">Pre-VOI priority</th><th style="text-align: right">EVPPI</th><th style="text-align: right">EVSI</th><th style="text-align: right">Cost</th><th style="text-align: right">ENBS</th><th style="text-align: right">Blackwell def.</th><th style="text-align: right">Triage status</th></tr><tr><td style="text-align: left"><code>:gap_larval_openness</code></td><td style="text-align: right"><code>:parametric</code></td><td style="text-align: right"><code>:high</code></td><td style="text-align: right">0.0</td><td style="text-align: right">0.0</td><td style="text-align: right">1.6</td><td style="text-align: right">-1.6</td><td style="text-align: right">0.5</td><td style="text-align: right"><code>:zero_voi_do_not_fund</code></td></tr><tr><td style="text-align: left"><code>:gap_hydra_rebound</code></td><td style="text-align: right"><code>:structural</code></td><td style="text-align: right"><code>:high</code></td><td style="text-align: right">1.875</td><td style="text-align: right">1.432</td><td style="text-align: right">0.6</td><td style="text-align: right">0.832</td><td style="text-align: right">0.1</td><td style="text-align: right"><code>:fund_study</code></td></tr><tr><td style="text-align: left"><code>:gap_monitoring_proxy</code></td><td style="text-align: right"><code>:observational_proxy</code></td><td style="text-align: right"><code>:high</code></td><td style="text-align: right">—</td><td style="text-align: right">0.459</td><td style="text-align: right">1.8</td><td style="text-align: right">-1.341</td><td style="text-align: right">0.32</td><td style="text-align: right"><code>:redesign_study</code></td></tr><tr><td style="text-align: left"><code>:gap_fisher_compliance</code></td><td style="text-align: right"><code>:governance_value_frame</code></td><td style="text-align: right"><code>:high</code></td><td style="text-align: right">1.275</td><td style="text-align: right">0.952</td><td style="text-align: right">0.2</td><td style="text-align: right">0.752</td><td style="text-align: right">0.5</td><td style="text-align: right"><code>:fund_study</code></td></tr><tr><td style="text-align: left"><code>:gap_bycatch_cost</code></td><td style="text-align: right"><code>:parametric</code></td><td style="text-align: right"><code>:medium</code></td><td style="text-align: right">—</td><td style="text-align: right">—</td><td style="text-align: right">0.5</td><td style="text-align: right">—</td><td style="text-align: right">—</td><td style="text-align: right"><code>:unpriced</code></td></tr></table><p>Look closely at what the automated provenance audit reveals across the four <code>:high</code>-priority gaps:</p><ul><li><strong><code>zero_voi_high_priority_gaps</code> = 1</strong>: <code>gap_larval_openness</code> was rated <code>:high</code> priority and spans a wide <code>[0.10, 0.90]</code> scoping interval, yet because larval openness shifts every management option identically, its exact <code>EVPPI = 0.0</code> and <code>EVSI = 0.0</code>—funding the plankton survey loses <code>-1.60</code> net utility (<code>:zero_voi_do_not_fund</code>).</li><li><strong><code>negative_enbs_studies</code> = 2</strong>: Both the irrelevant larval plankton survey (<code>ENBS = -1.60</code>) and the costly garbled offshore monitoring proxy (<code>gap_monitoring_proxy</code>, positive <code>EVSI</code> yet <code>ENBS &lt; 0</code> and large Blackwell deficiency) fail cost–benefit triage (<code>:redesign_study</code> / <code>:zero_voi_do_not_fund</code>).</li><li><strong><code>positive_enbs_studies</code> = 2</strong>: The calibrated juvenile trap-ratio survey (<code>gap_hydra_rebound</code>) and the low-cost stakeholder consultation (<code>gap_fisher_compliance</code>) both deliver positive net benefit (<code>:fund_study</code>), proving that resolving structural ecology and governance compliance outranks high-variance nuisance biology.</li></ul><pre><code class="language-julia hljs">priced = [r for r in rows if r.enbs !== nothing]
+gnames = [replace(String(r.gap_id), &quot;gap_&quot; =&gt; &quot;&quot;) for r in priced]
+glabels = [replace(s, &quot;_&quot; =&gt; &quot;\n&quot;) for s in gnames]
+evppi_v = [r.evppi === nothing ? 0.0 : r.evppi for r in priced]
+evsi_v = [r.evsi === nothing ? 0.0 : r.evsi for r in priced]
+enbs_v = [Float64(r.enbs) for r in priced]
+def_v = [r.blackwell_deficiency === nothing ? NaN : Float64(r.blackwell_deficiency) for r in priced]
+
+x = collect(1:length(priced))
+p1 = bar(
+    x .- 0.24, evppi_v;
+    bar_width = 0.22, color = :navy, linecolor = :black, lw = 0.6,
+    label = &quot;EVPPI&quot;,
+    xticks = (x, glabels),
+    xtickfontsize = 8,
+    ylabel = &quot;Expected decision value&quot;,
+    title = &quot;(A) EVPPI, EVSI, and Costed ENBS by Gap&quot;,
+    ylims = (-1.9, 2.55),
+    legend = :top,
+    legend_columns = 3,
+    legendfontsize = 7
+)
+bar!(
+    p1, x, evsi_v;
+    bar_width = 0.22, color = :steelblue, linecolor = :black, lw = 0.6,
+    label = &quot;EVSI&quot;
+)
+enbs_cols = [v &gt; 0 ? :forestgreen : :firebrick for v in enbs_v]
+bar!(
+    p1, x .+ 0.24, enbs_v;
+    bar_width = 0.22, color = enbs_cols, linecolor = :black, lw = 0.6,
+    label = &quot;ENBS (+/-)&quot;
+)
+hline!(p1, [0.0]; color = :black, ls = :dash, lw = 1.0, label = false)
+
+p2 = scatter(
+    def_v, enbs_v;
+    markersize = 8,
+    color = enbs_cols,
+    markerstrokecolor = :black,
+    xlabel = &quot;Blackwell deficiency vs. rebound reference&quot;,
+    ylabel = &quot;Expected Net Benefit of Sampling (ENBS)&quot;,
+    title = &quot;(B) Blackwell Deficiency vs. Net Benefit&quot;,
+    xlims = (0.0, 0.65),
+    ylims = (minimum(enbs_v) - 0.5, maximum(enbs_v) + 0.6),
+    legend = false
+)
+hline!(p2, [0.0]; color = :black, ls = :dash, lw = 1.0)
+for i in eachindex(gnames)
+    dy = enbs_v[i] &gt;= 0 ? 0.22 : -0.26
+    annotate!(p2, def_v[i], enbs_v[i] + dy, text(gnames[i], 7, :center))
+end
+
+fig = plot(p1, p2; layout = (1, 2), size = (1040, 380), margin = 5Plots.mm)
+png_figure(fig)</code></pre><p><img src="../02_provenance_to_voi_triage_files/figure-commonmark/cell-5-output-1.png" alt/></p><h2 id="Exporting-the-Triage-Audit-Back-to-Downstream-Pipelines"><a class="docs-heading-anchor" href="#Exporting-the-Triage-Audit-Back-to-Downstream-Pipelines">Exporting the Triage Audit Back to Downstream Pipelines</a><a id="Exporting-the-Triage-Audit-Back-to-Downstream-Pipelines-1"></a><a class="docs-heading-anchor-permalink" href="#Exporting-the-Triage-Audit-Back-to-Downstream-Pipelines" title="Permalink"></a></h2><p>Because <code>ProvenanceVOIAudit</code> implements <code>Tables.jl</code> directly, any downstream table sink (CSV, DataFrames, or Quarto summary tables) can ingest the audit without custom glue, and <code>audit_provenance_voi(ledger, voi_summary::AbstractDict)</code> accepts precomputed VOI summaries—including <code>DecisionAnalysis.VOIEstimate</code> values—directly from external simulation runs.</p><pre><code class="language-julia hljs">summary_tbl = Tables.columntable(audit)
+md_table(
+    [&quot;Summary counter&quot;, &quot;Count&quot;],
+    [
+        [&quot;Total documented gaps&quot;, audit.n_gaps],
+        [&quot;High-priority gaps with zero VOI&quot;, audit.zero_voi_high_priority_gaps],
+        [&quot;Studies with positive ENBS (&gt; 0)&quot;, audit.positive_enbs_studies],
+        [&quot;Studies with negative ENBS (&lt; 0)&quot;, audit.negative_enbs_studies],
+        [&quot;Unpriced gaps awaiting study design&quot;, audit.unpriced_gaps],
+        [&quot;Tables.jl rows exported&quot;, length(summary_tbl.gap_id)],
+    ]
+)</code></pre><table><tr><th style="text-align: left">Summary counter</th><th style="text-align: right">Count</th></tr><tr><td style="text-align: left">Total documented gaps</td><td style="text-align: right">5</td></tr><tr><td style="text-align: left">High-priority gaps with zero VOI</td><td style="text-align: right">1</td></tr><tr><td style="text-align: left">Studies with positive ENBS (\&gt; 0)</td><td style="text-align: right">2</td></tr><tr><td style="text-align: left">Studies with negative ENBS (\&lt; 0)</td><td style="text-align: right">2</td></tr><tr><td style="text-align: left">Unpriced gaps awaiting study design</td><td style="text-align: right">1</td></tr><tr><td style="text-align: left">Tables.jl rows exported</td><td style="text-align: right">5</td></tr></table><h2 id="References"><a class="docs-heading-anchor" href="#References">References</a><a id="References-1"></a><a class="docs-heading-anchor-permalink" href="#References" title="Permalink"></a></h2><ul><li>Abrams, Peter A. 2009. “When Does Greater Mortality Increase Population Size? The Long History and Diverse Mechanisms Underlying the Hydra Effect.” <em>Ecology Letters</em> 12 (5): 462–74. <a href="https://doi.org/10.1111/j.1461-0248.2009.01282.x">https://doi.org/10.1111/j.1461-0248.2009.01282.x</a>.</li></ul><ul><li>Blackwell, David. 1953. “Equivalent Comparisons of Experiments.” <em>The Annals of Mathematical Statistics</em> 24 (2): 265–72. <a href="https://doi.org/10.1214/aoms/1177729032">https://doi.org/10.1214/aoms/1177729032</a>.</li></ul><ul><li>Bolam, Friederike C., Matthew J. Grainger, Kerrie L. Mengersen, et al. 2019. “Using the Value of Information to Improve Conservation Decision Making.” <em>Biological Reviews</em> 94 (2): 629–47. <a href="https://doi.org/10.1111/brv.12471">https://doi.org/10.1111/brv.12471</a>.</li></ul><ul><li>Canessa, Stefano, Gurutzeta Guillera-Arroita, José J. Lahoz-Monfort, et al. 2015. “When Do We Need More Data? A Primer on Calculating the Value of Information for Applied Ecologists.” <em>Methods in Ecology and Evolution</em> 6 (10): 1219–28. <a href="https://doi.org/10.1111/2041-210X.12423">https://doi.org/10.1111/2041-210X.12423</a>.</li></ul><ul><li>Howard, Ronald A. 1966. “Information Value Theory.” <em>IEEE Transactions on Systems Science and Cybernetics</em> 2 (1): 22–26. <a href="https://doi.org/10.1109/TSSC.1966.300074">https://doi.org/10.1109/TSSC.1966.300074</a>.</li></ul><ul><li>Raiffa, Howard, and Robert Schlaifer. 1961. <em>Applied Statistical Decision Theory</em>. Division of Research, Graduate School of Business Administration, Harvard University.</li></ul><ul><li>Regan, Helen M., Yakov Ben-Haim, Bill Langford, et al. 2005. “Robust Decision-Making Under Severe Uncertainty for Conservation Management.” <em>Ecological Applications</em> 15 (4): 1471–77. <a href="https://doi.org/10.1890/03-5419">https://doi.org/10.1890/03-5419</a>.</li></ul><ul><li>Runge, Michael C., Sarah J. Converse, and James E. Lyons. 2011. “Which Uncertainty? Using Expert Elicitation and Expected Value of Information to Design an Adaptive Program.” <em>Biological Conservation</em> 144 (4): 1214–23. <a href="https://doi.org/10.1016/j.biocon.2010.12.020">https://doi.org/10.1016/j.biocon.2010.12.020</a>.</li></ul><ul><li>Saltelli, Andrea, Ksenia Aleksankina, William Becker, et al. 2019. “Why so Many Published Sensitivity Analyses Are False: A Systematic Review of Sensitivity Analysis Practices.” <em>Environmental Modelling &amp; Software</em> 114: 29–39. <a href="https://doi.org/10.1016/j.envsoft.2019.01.012">https://doi.org/10.1016/j.envsoft.2019.01.012</a>.</li></ul><ul><li>Williams, Byron K., Mitchell J. Eaton, and David R. Breininger. 2011. “Adaptive Resource Management and the Value of Information.” <em>Ecological Modelling</em> 222 (18): 3429–36. <a href="https://doi.org/10.1016/j.ecolmodel.2011.07.003">https://doi.org/10.1016/j.ecolmodel.2011.07.003</a>.</li></ul><ul><li>Yokota, Fumie, and Kimberly M. Thompson. 2004. “Value of Information Analysis in Environmental Health Risk Management Decisions: Past, Present, and Future.” <em>Risk Analysis</em> 24 (3): 635–50. <a href="https://doi.org/10.1111/j.0272-4332.2004.00464.x">https://doi.org/10.1111/j.0272-4332.2004.00464.x</a>.</li></ul></article><nav class="docs-footer"><a class="docs-footer-prevpage" href="../01_eight_class_provenance_audit/">« Eight-Class Evidence Provenance, Calibrated Expert Elicitation, and Fail-Closed Citation Auditing</a><a class="docs-footer-nextpage" href="../../api/">API Reference »</a><div class="flexbox-break"></div><p class="footer-message">Powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.20.0 on <span class="colophon-date" title="Sunday 6 December 2026 05:59">Sunday 6 December 2026</span>. Using Julia version 1.13.4.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></html>
